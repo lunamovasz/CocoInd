@@ -201,14 +201,19 @@ form.lembar{background:#fff;border:1px solid var(--garis);border-radius:4px;padd
 </section>
 <style>
 .pesan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
-.bagi{position:sticky;top:90px;background:#fff;border:1px solid var(--garis);border-radius:4px;padding:24px;display:grid;gap:16px}
+.samping{position:sticky;top:90px;display:grid;gap:22px}.bagi{background:#fff;border:1px solid var(--garis);border-radius:4px;padding:24px;display:grid;gap:16px}
 .bagi .bar{display:grid;gap:5px}.bagi .bar div{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}.bagi .bar u{display:block;height:8px;background:var(--lunak)}.bagi .bar u i{display:block;height:100%;background:var(--hijau)}
+.bin{color:#a97a1f;white-space:nowrap;letter-spacing:1px}.bin i{color:#cfd1c8;font-style:normal}
+.ulas{padding:12px 0;border-top:1px solid #cdd2c3;display:grid;gap:3px}.ulas>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}.balas{margin-left:14px;padding-left:12px;border-left:2px solid var(--garis)}
+.nilai{display:grid;gap:10px;margin-top:8px;padding:14px;background:var(--lunak);border-radius:4px}.nilai .btn{justify-self:start}
+.bintang{border:0;margin:0;padding:0;display:flex}.bintang legend{padding:0;font-weight:600;font-size:16px}.bintang label{position:relative;width:44px;height:44px;display:grid;place-items:center;font-size:32px;line-height:1;color:#b9bcaf;cursor:pointer}.bintang label:has(:checked),.bintang label:has(~label :checked){color:#a97a1f}.bintang input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}.bintang label:has(:focus-visible){outline:2px solid var(--teks)}
+textarea{display:block;width:100%;min-height:84px;margin-top:5px;padding:8px 11px;border:1px solid #a9ac9f;border-radius:4px;background:#fff;color:var(--teks);font:16px/1.5 Cabin,"Trebuchet MS",sans-serif;resize:vertical}
 .penjual{border:0;margin:0;padding:0}.penjual legend{padding:0;margin-bottom:5px;font-weight:600;font-size:16px}
 .penjual label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;background:#fff;border:1px solid #a9ac9f;border-top-width:0;font-weight:400;cursor:pointer}.penjual legend+label{border-top-width:1px;border-radius:4px 4px 0 0}.penjual label:last-child{border-radius:0 0 4px 4px}
 .penjual input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--hijau)}.penjual span{flex:1}.penjual small{font-size:15px;color:var(--redup);text-align:right}.penjual label:has(:checked){background:#f7f8f4}.penjual label:has(:checked) span{font-weight:700}.penjual label:has(:disabled){opacity:.55;cursor:default}
 .total{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-top:1px solid var(--garis);padding-top:14px;font-weight:700}
 .tiga{display:grid;gap:22px}.tiga>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.tiga article{display:grid;gap:6px;align-content:start;border-top:1px solid var(--garis);padding-top:14px}
-@media(max-width:860px){.pesan{grid-template-columns:minmax(0,1fr)}.bagi{position:static;order:0}}@media(max-width:700px){.tiga>div{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:860px){.pesan{grid-template-columns:minmax(0,1fr)}.samping{position:static}}@media(max-width:700px){.tiga>div{grid-template-columns:minmax(0,1fr);gap:18px}}
 </style>
 <section class="band lunak pesan" id="pesan">
   <form class="kiri" id="formPesan">
@@ -235,7 +240,7 @@ form.lembar{background:#fff;border:1px solid var(--garis);border-radius:4px;padd
     <div><button class="btn">Buat pesanan</button></div>
     <p class="status" style="background:#fff" id="stPesan" role="status" hidden></p>
   </form>
-  <div class="bagi" id="bagi" aria-live="polite"></div>
+  <div class="samping"><div class="bagi" id="bagi" aria-live="polite"></div><div id="ulasan"></div></div>
 </section>
 <section class="band tiga">
   <h2>Jangkauan pemasaran</h2>
@@ -266,11 +271,12 @@ form.lembar{background:#fff;border:1px solid var(--garis);border-radius:4px;padd
 <main data-view="umkm" hidden>
 <style>
 .masuk{display:grid;gap:16px;max-width:520px}
-.angka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:0}.angka div{border-top:1px solid #c3c8b9;padding-top:12px}.angka dt{color:var(--redup)}.angka dd{margin:2px 0 0;font:600 clamp(26px,3vw,36px)/1.15 "Zilla Slab",Rockwell,serif}
+.angka{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin:0}.angka div{border-top:1px solid #c3c8b9;padding-top:12px}.angka dt{color:var(--redup)}.angka dd{margin:2px 0 0;font:600 clamp(26px,3vw,36px)/1.15 "Zilla Slab",Rockwell,serif}
 .duak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px clamp(28px,5vw,64px);align-items:start}.duak h2,.masukan h2{margin-bottom:16px}
 .bulan{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0}.bulan u{display:block;height:18px;background:var(--lunak)}.bulan i{display:block;height:100%;background:var(--hijau)}.bulan b{font-weight:600;min-width:104px;text-align:right}
 .prod{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:12px;align-items:end;padding:14px 0;border-top:1px solid var(--garis)}
 .jual{display:grid;grid-template-columns:96px minmax(0,1.4fr) minmax(0,1fr) auto;gap:4px 18px;padding:11px 0;border-top:1px solid var(--garis)}.jual b{text-align:right}
+@media(max-width:1000px){.angka{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.duak{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.angka{grid-template-columns:minmax(0,1fr)}.prod{grid-template-columns:repeat(2,minmax(0,1fr))}.prod>div{grid-column:1/-1}.jual{grid-template-columns:minmax(0,1fr) auto}.jual span:nth-child(2){order:1}.jual b{order:2}.jual span:nth-child(3){order:3}.jual .kecil{order:4;text-align:right}}
 </style>
@@ -395,9 +401,13 @@ $('tahap').innerHTML=[
 $('formDaftar').addEventListener('submit',e=>{e.preventDefault();const s=$('stDaftar');s.hidden=false;s.textContent=`Terima kasih, ${$('fNama').value}. Data sudah lengkap, tetapi belum terkirim karena halaman ini masih berupa rancangan.`});
 
 /* Pasar */
+let UL=[];
+const rata=a=>a.reduce((x,u)=>x+u.b,0)/a.length,des=n=>n.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
+const bin=n=>`<span class="bin" role="img" aria-label="${n} dari 5 bintang">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`;
+const ringkas=a=>a.length?`<span class="bin">★</span> ${des(rata(a))} (${a.length} ulasan)`:'';
 let bag='semua';
 const rak=()=>{const q=$('cari').value.trim().toLowerCase(),r=P.filter(p=>(bag==='semua'||p.b===bag)&&(p.n+' '+p.d+' '+p.b).toLowerCase().includes(q));
-  $('rak').innerHTML=r.map(p=>`<article class="brg"><img class="foto" src="${FOTO[p.id]}" data-f="${p.id}" alt="${p.n}" loading="lazy"><div class="ket"><h3>${p.n}</h3><p>${p.d}</p><div class="hrg">${rp(p.h)}<small> per ${p.u}</small></div><p class="kecil">Stok ${ang(stok(p))} ${p.u}<br>Dari ${p.s.map(x=>x[0]).join(', ')}</p><button class="btn" type="button" data-id="${p.id}">Pesan</button></div></article>`).join('')||'<p>Produk tidak ditemukan. Coba kata lain atau pilih Semua.</p>'};
+  $('rak').innerHTML=r.map(p=>`<article class="brg"><img class="foto" src="${FOTO[p.id]}" data-f="${p.id}" alt="${p.n}" loading="lazy"><div class="ket"><h3>${p.n}</h3><p>${p.d}</p><div class="hrg">${rp(p.h)}<small> per ${p.u}</small></div>${UL.some(u=>u.p===p.id)?`<p class="kecil">${ringkas(UL.filter(u=>u.p===p.id))}</p>`:''}<p class="kecil">Stok ${ang(stok(p))} ${p.u}<br>Dari ${p.s.map(x=>x[0]).join(', ')}</p><button class="btn" type="button" data-id="${p.id}">Pesan</button></div></article>`).join('')||'<p>Produk tidak ditemukan. Coba kata lain atau pilih Semua.</p>'};
 const pilP=()=>document.querySelectorAll('#pilPasar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===bag));
 pil('pilPasar',['semua','daging','air','sabut','tempurung','nira'],()=>bag,k=>{bag=k;rak()});
 $('alur').addEventListener('click',e=>{const a=e.target.closest('a');if(a){bag=a.dataset.b;$('cari').value='';pilP();rak()}});
@@ -405,12 +415,14 @@ $('cari').addEventListener('input',rak);rak();
 $('pProduk').innerHTML=P.map(p=>`<option value="${p.id}"${p.id==='briket'?' selected':''}>${p.n}</option>`).join('');
 let pu='';
 const penjual=()=>{const p=P.find(x=>x.id===$('pProduk').value);if(pu&&!p.s.some(x=>x[0]===pu&&x[1]>0))pu='';
-  $('pUmkm').innerHTML='<legend>Beli dari</legend>'+[['','Semua UMKM','dibagi sesuai stok'],...p.s.map(x=>[x[0],x[0],x[1]?`stok ${ang(x[1])} ${p.u}`:'stok habis',!x[1]])].map((x,i)=>`<label for="pu${i}"><input type="radio" name="umkm" id="pu${i}" value="${x[0]}"${x[0]===pu?' checked':''}${x[3]?' disabled':''}><span>${x[1]}</span><small>${x[2]}</small></label>`).join('')};
+  $('pUmkm').innerHTML='<legend>Beli dari</legend>'+[['','Semua UMKM','dibagi sesuai stok'],...p.s.map(x=>[x[0],x[0],x[1]?`stok ${ang(x[1])} ${p.u}`:'stok habis',!x[1]])].map((x,i)=>`<label for="pu${i}"><input type="radio" name="umkm" id="pu${i}" value="${x[0]}"${x[0]===pu?' checked':''}${x[3]?' disabled':''}><span>${x[1]}</span><small>${x[0]&&UL.some(u=>u.n===x[0])?`<span class="bin">★</span> ${des(rata(UL.filter(u=>u.n===x[0])))} · `:''}${x[2]}</small></label>`).join('')};
 const hitungBagi=()=>{const p=P.find(x=>x.id===$('pProduk').value),S=p.s.filter(x=>!pu||x[0]===pu),t=S.reduce((a,x)=>a+x[1],0),m=Math.max(0,Math.floor(+$('pJumlah').value||0)),q=Math.min(m,t);
   const r=S.map(s=>({n:s[0],s:s[1],x:t?q*s[1]/t:0}));r.forEach(o=>{o.v=Math.floor(o.x)});
   let k=q-r.reduce((a,o)=>a+o.v,0);[...r].sort((a,b)=>(b.x-b.v)-(a.x-a.v)).forEach(o=>{if(k>0&&o.v<o.s){o.v++;k--}});return {p,t,m,q,r}};
 const bagi=()=>{
   const {p,t,m,q,r}=hitungBagi();$('stPesan').hidden=true;
+  const ul=UL.filter(u=>u.p===p.id&&(!pu||u.n===pu));
+  $('ulasan').innerHTML=`<h3 style="margin-bottom:8px">Ulasan pembeli</h3>${ul.length?`<p style="margin-bottom:10px">${ringkas(ul)}</p>`+ul.slice(0,5).map(u=>`<div class="ulas"><div><b>${u.n}</b>${bin(u.b)}</div>${u.k?`<p>${esc(u.k)}</p>`:''}<p class="kecil">${esc(u.a[0])}*** · ${tgl(u.t)}</p>${u.r?`<p class="balas"><b>Balasan UMKM:</b> ${esc(u.r)}</p>`:''}</div>`).join(''):`<p class="kecil">Belum ada ulasan untuk ${p.n.toLowerCase()}${pu?' dari '+pu:''}. Ulasan muncul setelah pembeli menerima barangnya.</p>`}`;
   if(!m){$('bagi').innerHTML='<p>Masukkan jumlah pesanan.</p>';return}
   $('bagi').innerHTML=`<h3>${p.n}, ${ang(q)} ${p.u}</h3>${r.map(o=>`<div class="bar"><div><b>${o.n}</b><span>${ang(o.v)} ${p.u} · ${rp(o.v*p.h)}</span></div><u><i style="width:${o.s?o.v/o.s*100:0}%"></i></u><span class="kecil">Stok ${ang(o.s)} ${p.u}</span></div>`).join('')}${m>t?`<p class="status">Stok yang tersedia ${ang(t)} ${p.u}. Kekurangan ${ang(m-t)} ${p.u} ${pu&&stok(p)>t?'dapat dipenuhi UMKM lain jika Anda memilih Semua UMKM':'dipenuhi pada produksi berikutnya'}.</p>`:''}<div class="total"><span>Total, belum termasuk ongkir</span><span>${rp(q*p.h)}</span></div>`;
 };
@@ -430,7 +442,7 @@ const contoh=()=>[
  {id:'CI-1003',t:hari(1),p:'tepung',a:{nama:'Dapur Roti Pagi',hp:'0812-555-0103',jalan:'Jalan Contoh No. 8',kota:'Batam',prov:'Kepulauan Riau',pos:'29411',neg:'Indonesia',cat:'',bayar:'QRIS'},g:[{n:'Dapur Santan Mandah',v:15,s:0,o:0,r:''}]}];
 let D={o:contoh(),st:{},hpp:{tepung:26094,srikaya:98550,cuka:26750},no:1004},usaha='';
 try{const x=JSON.parse(localStorage.getItem('cocoind-toko'));if(x&&Array.isArray(x.o))D=x}catch(e){}
-const terapStok=()=>P.forEach(p=>p.s.forEach(x=>{const k=p.id+'|'+x[0];if(k in D.st)x[1]=D.st[k]}));
+const terapStok=()=>{P.forEach(p=>p.s.forEach(x=>{const k=p.id+'|'+x[0];if(k in D.st)x[1]=D.st[k]}));UL=D.o.flatMap(o=>o.g.map((g,i)=>g.u?{...g.u,n:g.n,p:o.p,a:o.a.nama,id:o.id+'|'+i}:null).filter(Boolean)).sort((a,b)=>b.t-a.t)};
 const simpan=()=>{try{localStorage.setItem('cocoind-toko',JSON.stringify(D))}catch(e){}terapStok();rak();penjual();bagi()};
 terapStok();rak();penjual();bagi();
 const prod=id=>P.find(p=>p.id===id),nilai=(o,g)=>g.v*prod(o.p).h;
@@ -441,13 +453,15 @@ const pesanan=()=>{const L=D.o.filter(o=>o.ku);
   return `<article class="kartu"><header><b>${p.n}, ${ang(q)} ${p.u}</b><span>${o.id} · ${tgl(o.t)}</span></header>
   <ol class="langkah">${LS.map((l,i)=>`<li class="${i<=m?'ok':''} ${i===m?'kini':''}">${l}</li>`).join('')}</ol>
   <div class="rinci"><div><h3>Dikirim ke</h3><p>${alamat(o.a)}</p></div>
-  <div><h3>Dikerjakan oleh</h3>${o.g.map((g,i)=>`<div class="bagian"><div><b>${esc(g.n)}</b><span>${NS[g.s]}</span></div><div class="kecil"><span>${ang(g.v)} ${p.u} · ${rp(nilai(o,g))}</span><span>${g.s?'Ongkir '+rp(g.o):'Ongkir belum ada'}</span></div>${g.r?`<span class="kecil">Nomor resi ${esc(g.r)}</span>`:''}${g.s===3?`<button class="btn garis" type="button" data-terima="${o.id}|${i}">Barang sudah diterima</button>`:''}</div>`).join('')}
+  <div><h3>Dikerjakan oleh</h3>${o.g.map((g,i)=>`<div class="bagian"><div><b>${esc(g.n)}</b><span>${NS[g.s]}</span></div><div class="kecil"><span>${ang(g.v)} ${p.u} · ${rp(nilai(o,g))}</span><span>${g.s?'Ongkir '+rp(g.o):'Ongkir belum ada'}</span></div>${g.r?`<span class="kecil">Nomor resi ${esc(g.r)}</span>`:''}${g.s===3?`<button class="btn garis" type="button" data-terima="${o.id}|${i}">Barang sudah diterima</button>`:''}${g.s===4?g.u?`<div class="ulas" style="border:0"><div><span>Penilaian Anda</span>${bin(g.u.b)}</div>${g.u.k?`<p>${esc(g.u.k)}</p>`:''}${g.u.r?`<p class="balas"><b>Balasan UMKM:</b> ${esc(g.u.r)}</p>`:''}</div>`:`<form class="nilai" data-nilai="${o.id}|${i}"><fieldset class="bintang"><legend>Beri nilai untuk ${esc(g.n)}</legend>${[1,2,3,4,5].map(n=>`<label>★<input type="radio" name="b" value="${n}" aria-label="${n} bintang" required></label>`).join('')}</fieldset><label>Ulasan<textarea name="k" maxlength="400" placeholder="Bagaimana mutu, kemasan, atau pengirimannya?"></textarea></label><button class="btn">Kirim ulasan</button></form>`:''}</div>`).join('')}
   <div class="total"><span>${m?'Total dengan ongkir':'Total, belum termasuk ongkir'}</span><span>${rp(br+ok)}</span></div>
   ${m===1?`<p style="margin-top:12px"><button class="btn" type="button" data-bayar="${o.id}">Bayar dengan ${esc(o.a.bayar)}</button></p><p class="kecil" style="margin-top:8px">Pembayaran diteruskan kepada setiap UMKM sesuai bagiannya.</p>`:''}</div></div></article>`}).join('')||'<p>Belum ada pesanan. <a href="#pasar">Buka katalog</a></p>'};
-$('daftarPesanan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('daftarPesanan').addEventListener('click',e=>{const b=e.target.closest('[data-bayar],[data-terima]');if(!b)return;
  if(b.dataset.bayar)D.o.find(o=>o.id===b.dataset.bayar).g.forEach(g=>{if(g.s===1){g.s=2;g.t=Date.now()}});
  if(b.dataset.terima){const [id,i]=b.dataset.terima.split('|');D.o.find(o=>o.id===id).g[i].s=4}
  simpan();pesanan()});
+$('daftarPesanan').addEventListener('submit',e=>{e.preventDefault();const f=e.target,[id,i]=f.dataset.nilai.split('|'),d=new FormData(f);
+ D.o.find(o=>o.id===id).g[i].u={b:+d.get('b'),k:d.get('k').trim(),t:Date.now(),r:''};simpan();pesanan()});
 $('aNegara').addEventListener('input',()=>{$('infoEkspor').hidden=/^\s*(indonesia)?\s*$/i.test($('aNegara').value)});
 $('formPesan').addEventListener('submit',e=>{e.preventDefault();const p=prod($('pProduk').value),r=hitungBagi().r.filter(x=>x.v>0),w=$('stPesan');
  if(!r.length){w.hidden=false;w.textContent='Stok produk ini sedang habis. Silakan pilih produk lain.';return}
@@ -467,20 +481,21 @@ const ruang=()=>{$('ruangMasuk').hidden=!!usaha;$('ruangUsaha').hidden=!usaha;if
  const H=penjualan(usaha),kbi=kb(kini),jml=a=>a.reduce((x,y)=>x+y.v*y.p.h,0),ini=H.filter(x=>kb(x.t)===kbi),
  tunggu=D.o.flatMap(o=>o.g.filter(g=>g.n===usaha&&g.s<2).map(g=>nilai(o,g))).reduce((a,b)=>a+b,0),
  bln=[5,4,3,2,1,0].map(m=>({l:new Date(kini.getFullYear(),kini.getMonth()-m,1).toLocaleDateString('id-ID',{month:'short'}),v:jml(H.filter(x=>kb(x.t)===kbi-m))})),mx=Math.max(...bln.map(b=>b.v),1),
- milik=P.filter(p=>p.s.some(x=>x[0]===usaha)),ada=ini.filter(x=>D.hpp[x.p.id]>0),laba=ada.reduce((a,x)=>a+x.v*(x.p.h-D.hpp[x.p.id]),0),kurang=milik.filter(p=>!(D.hpp[p.id]>0)),
+ ulm=UL.filter(u=>u.n===usaha),milik=P.filter(p=>p.s.some(x=>x[0]===usaha)),ada=ini.filter(x=>D.hpp[x.p.id]>0),laba=ada.reduce((a,x)=>a+x.v*(x.p.h-D.hpp[x.p.id]),0),kurang=milik.filter(p=>!(D.hpp[p.id]>0)),
  msk=D.o.flatMap(o=>o.g.map((g,i)=>({o,g,i}))).filter(x=>x.g.n===usaha&&x.g.s<4);
  $('ruangUsaha').innerHTML=`<section class="band lunak"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center;margin-bottom:22px"><h1>${usaha}</h1><button class="btn garis" type="button" data-keluar="1">Keluar</button></div>
- <dl class="angka"><div><dt>Penghasilan bulan ini</dt><dd>${rp(jml(ini))}</dd></div><div><dt>Perkiraan laba bulan ini</dt><dd>${ada.length?rp(laba):'Isi HPP dulu'}</dd></div><div><dt>Belum dibayar pembeli</dt><dd>${rp(tunggu)}</dd></div></dl>
+ <dl class="angka"><div><dt>Penghasilan bulan ini</dt><dd>${rp(jml(ini))}</dd></div><div><dt>Perkiraan laba bulan ini</dt><dd>${ada.length?rp(laba):'Isi HPP dulu'}</dd></div><div><dt>Belum dibayar pembeli</dt><dd>${rp(tunggu)}</dd></div><div><dt>Penilaian pembeli</dt><dd>${ulm.length?des(rata(ulm))+' dari 5':'Belum ada'}</dd></div></dl>
  <p class="kecil" style="margin-top:16px">Penghasilan dihitung dari pesanan yang sudah dibayar, tanpa ongkos kirim.${ada.length&&kurang.length?` Laba belum mencakup ${kurang.map(p=>p.n.toLowerCase()).join(' dan ')} karena HPP-nya belum diisi.`:''} Riwayat penjualan di halaman ini adalah contoh.</p></section>
  <section class="band masukan"><h2>Pesanan masuk</h2>${msk.map(({o,g,i})=>{const p=prod(o.p),k=o.id+'|'+i;return `<article class="kartu"><header><b>${p.n}, ${ang(g.v)} ${p.u}</b><span>${o.id} · ${tgl(o.t)}</span></header><div class="rinci"><div><h3>Alamat pembeli</h3><p>${alamat(o.a)}</p></div><div><h3>${NS[g.s]}</h3><p>Anda menerima <b>${rp(nilai(o,g))}</b>${g.s?`, ditambah ongkir ${rp(g.o)}`:''}.</p>
  ${g.s===0?`<form class="isian" data-ongkir="${k}" style="margin-top:12px"><label>Ongkos kirim (Rp)<input type="number" min="0" inputmode="numeric" required></label><button class="btn">Konfirmasi pesanan</button></form>`:g.s===1?'<p class="kecil" style="margin-top:8px">Barang disiapkan setelah pembeli membayar.</p>':g.s===2?`<form class="isian" data-resi="${k}" style="margin-top:12px"><label>Nomor resi<input required></label><button class="btn">Tandai sudah dikirim</button></form>`:`<p class="kecil" style="margin-top:8px">Nomor resi ${esc(g.r)}. Menunggu pembeli menerima barang.</p>`}</div></div></article>`}).join('')||'<p>Belum ada pesanan yang perlu diproses.</p>'}</section>
  <section class="band duak" style="border-top:1px solid var(--garis)"><div><h2>Penghasilan enam bulan</h2>${bln.map(b=>`<div class="bulan"><span>${b.l}</span><u><i style="width:${b.v/mx*100}%"></i></u><b>${rp(b.v)}</b></div>`).join('')}<div class="total"><span>Total</span><span>${rp(bln.reduce((a,b)=>a+b.v,0))}</span></div></div>
  <div><h2>Produk dan stok</h2>${milik.map(p=>{const x=p.s.find(y=>y[0]===usaha);return `<div class="prod"><div><h3>${p.n}</h3><span>${rp(p.h)} per ${p.u}</span></div><label>Stok (${p.u})<input type="number" min="0" inputmode="numeric" data-stok="${p.id}" value="${x[1]}"></label><label>HPP (Rp per ${p.u})<input type="number" min="0" inputmode="numeric" data-hpp="${p.id}" value="${D.hpp[p.id]||''}"></label></div>`}).join('')}<p class="kecil" style="margin-top:10px">HPP dapat dihitung dengan <a href="#edukasi">kalkulator di halaman Edukasi</a>.</p></div></section>
+ <section class="band" style="border-top:1px solid var(--garis)"><h2 style="margin-bottom:14px">Ulasan pembeli</h2>${ulm.map(u=>`<div class="ulas"><div><b>${esc(u.a)}</b>${bin(u.b)}</div><p class="kecil">${prod(u.p).n} · ${tgl(u.t)}</p>${u.k?`<p>${esc(u.k)}</p>`:''}${u.r?`<p class="balas"><b>Balasan Anda:</b> ${esc(u.r)}</p>`:`<form class="isian" data-balas="${u.id}" style="margin-top:8px"><label>Balas ulasan<input maxlength="300" required></label><button class="btn garis">Kirim balasan</button></form>`}</div>`).join('')||'<p>Belum ada ulasan. Pembeli dapat memberi nilai setelah menerima barang.</p>'}</section>
  <section class="band lunak"><h2 style="margin-bottom:14px">Riwayat penjualan</h2>${H.slice(0,8).map(x=>`<div class="jual"><span class="kecil">${tgl(x.t)}</span><span>${esc(x.b)}</span><span>${x.p.n}, ${ang(x.v)} ${x.p.u}</span><b>${rp(x.v*x.p.h)}</b></div>`).join('')}</section>`};
 $('uMasuk').addEventListener('click',()=>{usaha=$('uPilih').value;ruang();scrollTo(0,0)});
 $('ruangUsaha').addEventListener('click',e=>{if(e.target.closest('[data-keluar]')){usaha='';ruang();scrollTo(0,0)}});
-$('ruangUsaha').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.ongkir||f.dataset.resi,[id,i]=k.split('|'),g=D.o.find(o=>o.id===id).g[i],x=f.querySelector('input').value.trim();
- if(f.dataset.ongkir){g.o=Math.max(0,+x||0);g.s=1}else{g.r=x;g.s=3}simpan();ruang()});
+$('ruangUsaha').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.ongkir||f.dataset.resi||f.dataset.balas,[id,i]=k.split('|'),g=D.o.find(o=>o.id===id).g[i],x=f.querySelector('input').value.trim();
+ if(f.dataset.balas)g.u.r=x;else if(f.dataset.ongkir){g.o=Math.max(0,+x||0);g.s=1}else{g.r=x;g.s=3}simpan();ruang()});
 $('ruangUsaha').addEventListener('change',e=>{const d=e.target.dataset,x=Math.max(0,Math.floor(+e.target.value||0));if(d.stok)D.st[d.stok+'|'+usaha]=x;else if(d.hpp)D.hpp[d.hpp]=x;else return;simpan();ruang()});
 
 /* Pindah halaman */
