@@ -41,12 +41,18 @@ input,select{width:100%;min-height:46px;margin-top:5px;padding:8px 11px;border:1
 .atas nav{display:flex;gap:26px}.atas nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--teks);border-block:2px solid transparent}
 .akun{display:flex;gap:18px}.akun a{display:flex;align-items:center;min-height:44px}
 .atas nav a[aria-current]{border-bottom-color:var(--hijau)}
-@media(max-width:700px){.atas{column-gap:10px}.akun{gap:14px;font-size:15px}.atas nav{order:3;width:100%;justify-content:space-between;gap:12px}}
+.atur{position:relative}.atur>button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:var(--teks);font:inherit;cursor:pointer}
+#aturIsi{position:absolute;right:0;top:46px;width:210px;background:#fff;border:1px solid var(--garis);border-radius:4px;padding:14px 16px;box-shadow:0 6px 18px rgba(44,45,40,.12)}
+#aturIsi fieldset{border:0;margin:0;padding:0}#aturIsi legend{padding:0 0 4px;font-weight:600}#aturIsi label{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:400;cursor:pointer}#aturIsi input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--hijau)}
+@media(max-width:1000px){.atur>button span{display:none}.atur>button{min-width:44px;justify-content:flex-end}}
+@media(max-width:700px){.atas{column-gap:10px}.akun{gap:12px;font-size:14px;white-space:nowrap}.merek{font-size:22px}.atur>button{min-width:34px}.atas nav{order:3;width:100%;justify-content:space-between;gap:12px}}
 </style>
 <header class="atas">
   <a class="merek" href="#beranda">CocoInd</a>
   <nav aria-label="Menu utama"><a href="#beranda">Beranda</a><a href="#edukasi">Edukasi</a><a href="#pelatihan">Pelatihan</a><a href="#pasar">Pasar</a></nav>
   <div class="akun"><a href="#pesanan">Pesanan saya</a><a href="#umkm">Masuk UMKM</a></div>
+  <div class="atur"><button type="button" id="aturBtn" aria-expanded="false" aria-controls="aturIsi" aria-label="Pengaturan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>Pengaturan</span></button>
+    <div id="aturIsi" hidden><fieldset><legend>Bahasa</legend><label><input type="radio" name="bahasa" value="id" id="bhsId" checked>Indonesia</label><label><input type="radio" name="bahasa" value="en" id="bhsEn">English</label></fieldset></div></div>
 </header>
 
 <main data-view="beranda">
@@ -236,7 +242,7 @@ textarea{display:block;width:100%;min-height:84px;margin-top:5px;padding:8px 11p
     </div>
     <label for="aCatatan">Catatan untuk UMKM<input id="aCatatan" placeholder="Boleh dikosongkan"></label>
     <label for="aBayar">Cara pembayaran<select id="aBayar"><option>Transfer bank</option><option>QRIS</option></select></label>
-    <p class="kecil" id="infoEkspor" hidden>Pengiriman ke luar negeri diproses melalui eksportir mitra.</p>
+    <p class="kecil" id="infoJalur" role="status" hidden></p>
     <div><button class="btn">Buat pesanan</button></div>
     <p class="status" style="background:#fff" id="stPesan" role="status" hidden></p>
   </form>
@@ -245,9 +251,9 @@ textarea{display:block;width:100%;min-height:84px;margin-top:5px;padding:8px 11p
 <section class="band tiga">
   <h2>Jangkauan pemasaran</h2>
   <div>
-    <article><h3>Lokal</h3><p>UMKM dapat menjual melalui toko sendiri atau katalog CocoInd.</p></article>
-    <article><h3>Nasional</h3><p>Produk ditawarkan kepada perusahaan yang membutuhkan pasokan secara rutin.</p></article>
-    <article><h3>Ekspor</h3><p>Produk dari beberapa UMKM digabungkan dan dikirim melalui eksportir mitra. UMKM yang telah siap dapat mendaftar di InaExport.</p></article>
+    <article><h3>Lokal</h3><p>Pesanan di Indragiri Hilir dikirim langsung oleh UMKM kepada pembeli.</p></article>
+    <article><h3>Nasional</h3><p>Barang dari beberapa UMKM dikumpulkan di titik kumpul desa, lalu dikirim bersama dari Tembilahan ke kota tujuan.</p></article>
+    <article><h3>Ekspor</h3><p>Barang yang sudah terkumpul di Tembilahan dibawa ke Batam, lalu dikirim ke negara tujuan melalui eksportir mitra.</p></article>
   </div>
 </section>
 </main>
@@ -257,14 +263,14 @@ textarea{display:block;width:100%;min-height:84px;margin-top:5px;padding:8px 11p
 .judulh{display:grid;gap:10px}
 .kartu{border:1px solid var(--garis);border-radius:4px;padding:22px;display:grid;gap:18px}.kartu+.kartu{margin-top:20px}
 .kartu header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}.kartu header b{font-size:18px}
-.langkah{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.langkah{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px}
 .langkah li{border-top:4px solid var(--garis);padding-top:8px;font-size:15px;line-height:1.35;color:var(--redup)}.langkah li.ok{border-color:var(--hijau);color:var(--teks)}.langkah li.kini{font-weight:700}
 .rinci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px 40px}.rinci h3{margin-bottom:6px;font-size:18px}
 .bagian{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--garis)}.bagian>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}.bagian .btn{justify-self:start;margin-top:6px}
 .isian{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.isian label{flex:1 1 170px}
 @media(max-width:760px){.rinci{grid-template-columns:minmax(0,1fr)}.langkah{grid-template-columns:minmax(0,1fr);gap:0}.langkah li{border-top:0;border-left:4px solid var(--garis);padding:6px 0 6px 14px}}
 </style>
-<section class="band judulh"><h1>Pesanan saya</h1><p>Pantau pesanan sejak dibuat hingga barang diterima.</p><p class="kecil">Halaman ini masih berupa rancangan. Pesanan hanya tersimpan di perangkat ini dan tidak ada pembayaran sungguhan. Untuk mencoba alurnya, buka <a href="#umkm">Masuk UMKM</a>, lalu terima atau tolak pesanan sebagai penjual.</p></section>
+<section class="band judulh"><h1>Pesanan saya</h1><p>Pantau pesanan sejak dibuat hingga barang diterima.</p><p class="kecil">Halaman ini masih berupa rancangan. Pesanan hanya tersimpan di perangkat ini dan tidak ada pembayaran sungguhan. Untuk mencoba alurnya, buka <a href="#umkm">Masuk UMKM</a>, lalu masuk sebagai UMKM atau pengelola titik kumpul.</p></section>
 <section class="band" style="padding-top:0" id="daftarPesanan"></section>
 </main>
 
@@ -281,10 +287,10 @@ textarea{display:block;width:100%;min-height:84px;margin-top:5px;padding:8px 11p
 @media(max-width:620px){.angka{grid-template-columns:minmax(0,1fr)}.prod{grid-template-columns:repeat(2,minmax(0,1fr))}.prod>div{grid-column:1/-1}.jual{grid-template-columns:minmax(0,1fr) auto}.jual span:nth-child(2){order:1}.jual b{order:2}.jual span:nth-child(3){order:3}.jual .kecil{order:4;text-align:right}}
 </style>
 <section class="band" id="ruangMasuk"><div class="masuk">
-  <h1>Masuk UMKM</h1><p>Halaman ini untuk UMKM yang sudah terdaftar. Di sini Anda dapat memeriksa pesanan, memperbarui stok, dan melihat penghasilan.</p>
-  <label for="uPilih">Pilih usaha<select id="uPilih"></select></label>
+  <h1>Masuk UMKM</h1><p>Halaman ini untuk UMKM yang sudah terdaftar. Di sini Anda dapat memeriksa pesanan, memperbarui stok, dan melihat penghasilan. Pengelola titik kumpul juga masuk melalui halaman ini.</p>
+  <label for="uPilih">Masuk sebagai<select id="uPilih"></select></label>
   <div><button class="btn" id="uMasuk" type="button">Masuk</button></div>
-  <p class="kecil">Pada rancangan ini, usaha cukup dipilih dari daftar contoh. Di website yang sebenarnya, setiap UMKM masuk dengan akunnya sendiri.</p>
+  <p class="kecil">Pada rancangan ini, pengguna cukup dipilih dari daftar contoh. Di website yang sebenarnya, setiap UMKM dan pengelola masuk dengan akunnya sendiri.</p>
 </div></section>
 <div id="ruangUsaha" hidden></div>
 </main>
@@ -322,8 +328,380 @@ document.querySelectorAll("[data-foto]").forEach(e=>{e.src=FOTO[e.dataset.foto]}
 </script>
 <script>
 {
-const $=i=>document.getElementById(i), rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'), ang=n=>n.toLocaleString('id-ID');
+const $=i=>document.getElementById(i);let bhs='id';try{if(localStorage.getItem('cocoind-bahasa')==='en')bhs='en'}catch(e){}
+const lok=()=>bhs==='en'?'en-US':'id-ID',rp=n=>'Rp'+Math.round(n).toLocaleString(lok()), ang=n=>n.toLocaleString(lok());
 const kap=s=>s[0].toUpperCase()+s.slice(1);
+
+/* Dua bahasa: teks asli Indonesia, terjemahan Inggris dari kamus */
+const KM={
+"Menu utama": "Main menu",
+"Beranda": "Home",
+"Edukasi": "Learn",
+"Pelatihan": "Training",
+"Pasar": "Market",
+"Pesanan saya": "My orders",
+"Masuk UMKM": "MSME login",
+"Pengaturan": "Settings",
+"Bahasa": "Language",
+"Mengenal kelapa, dari sabut hingga nira": "Getting to know coconut, from husk to sap",
+"Kelapa dijuluki pohon kehidupan karena setiap bagiannya dapat dimanfaatkan. Melalui CocoInd, petani dan UMKM di Indragiri Hilir belajar mengolahnya menjadi produk yang siap dipasarkan.": "The coconut palm is called the tree of life because every part of it can be used. Through CocoInd, farmers and small businesses (MSMEs) in Indragiri Hilir learn to turn it into products that are ready to sell.",
+"Kenali bagian kelapa": "Explore the parts",
+"Lihat produk": "View products",
+"Kelapa terbelah dan sebotol air kelapa": "A split coconut and a bottle of coconut water",
+"Kelapa di Indragiri Hilir": "Coconut in Indragiri Hilir",
+"Riau merupakan provinsi penghasil kelapa terbesar di Indonesia, dan produksi tertingginya berasal dari Kabupaten Indragiri Hilir. Secara nasional, 98,95 persen perkebunan kelapa dikelola oleh petani.": "Riau is Indonesia's largest coconut-producing province, and Indragiri Hilir Regency has its highest output. Nationwide, farmers manage 98.95 percent of coconut plantations.",
+"Meski begitu, sabut, tempurung, dan air kelapa masih sering terbuang. Padahal, ketiganya dapat diolah menjadi produk yang bernilai.": "Even so, the husk, shell, and water are often thrown away, although all three can be made into valuable products.",
+"Sumber:": "Sources:",
+"dan": "and",
+"Peta Jalan Hilirisasi Kelapa 2025–2045": "Coconut Downstreaming Roadmap 2025–2045",
+"Kedua": "Second",
+"Peringkat Indonesia di antara produsen kelapa dunia pada 2022": "Indonesia's rank among the world's coconut producers in 2022",
+"5,6 juta": "5.6 million",
+"Lebih dari 5,6 juta rumah tangga petani di Indonesia menanam kelapa": "More than 5.6 million farming households in Indonesia grow coconut",
+"310.706 ton": "310,706 tons",
+"Produksi kelapa rakyat Indragiri Hilir pada 2024": "Smallholder coconut production in Indragiri Hilir in 2024",
+"Mengenal bagian-bagian kelapa": "The parts of a coconut",
+"Setiap bagian memiliki sifat dan kegunaan yang berbeda. Berikut lima bagian yang diolah dalam program CocoInd.": "Each part has its own qualities and uses. These are the five parts processed in the CocoInd program.",
+"Sabut": "Husk",
+"Lapisan luar yang berserat. Seratnya diolah menjadi coco fiber dan coco bristle, sedangkan serbuknya menjadi cocopeat untuk media tanam.": "The fibrous outer layer. Its fibers become coco fiber and coco bristle, while the dust becomes cocopeat for growing plants.",
+"Tempurung": "Shell",
+"Bagian keras yang melindungi daging buah. Tempurung dapat dibuat menjadi briket arang, dan asap pembakarannya menjadi asap cair.": "The hard part that protects the meat. The shell can be made into charcoal briquettes, and the smoke from burning it becomes liquid smoke.",
+"Daging": "Meat",
+"Bagian putih yang menghasilkan santan. Santan diolah menjadi selai srikaya, dan ampasnya masih dapat dijadikan tepung.": "The white part that yields coconut milk. The milk is made into srikaya jam, and the leftover pulp can still become flour.",
+"Air": "Water",
+"Cairan alami di dalam buah. Air dari kelapa tua dapat difermentasi menjadi cuka.": "The natural liquid inside the fruit. Water from mature coconuts can be fermented into vinegar.",
+"Nira": "Sap",
+"Cairan manis yang disadap dari tandan bunga kelapa. Nira merupakan bahan utama gula kelapa.": "The sweet liquid tapped from coconut flower stalks. Sap is the main ingredient of coconut sugar.",
+"Program CocoInd": "The CocoInd program",
+"Materi video tentang pengelolaan keuangan usaha dan cara mengolah setiap bagian kelapa.": "Video lessons on managing business finances and processing each part of the coconut.",
+"Lihat materi": "View lessons",
+"Praktik langsung di desa bersama Tim CocoInd, dilanjutkan dengan uji mutu dan pengurusan izin usaha.": "Hands-on practice in the village with the CocoInd team, followed by quality testing and business permits.",
+"Lihat tahap pelatihan": "View training stages",
+"Pemasaran": "Marketing",
+"Katalog bersama yang menampilkan produk, harga, dan stok dari setiap UMKM.": "A shared catalog showing the products, prices, and stock of every MSME.",
+"Buka katalog": "Open catalog",
+"Belajar mengolah kelapa": "Learn to process coconut",
+"Materi disusun dari pengelolaan keuangan hingga cara mengolah setiap bagian kelapa, dan dapat dipelajari kapan saja.": "The lessons run from managing finances to processing each part of the coconut, and you can study them at any time.",
+"Tumpukan sabut kelapa": "A pile of coconut husks",
+"Tempat video": "Video placeholder",
+"Menghitung HPP": "Calculating production cost",
+"Gratis": "Free",
+"Catat semua bahan yang digunakan": "List every ingredient you use",
+"Hitung upah, termasuk untuk tenaga sendiri": "Count wages, including for your own work",
+"Tambahkan biaya gas, listrik, dan kemasan": "Add the cost of gas, electricity, and packaging",
+"Bagi total biaya dengan jumlah hasil produksi": "Divide the total cost by the amount produced",
+"Tandai selesai": "Mark as complete",
+"Pilih topik": "Choose a topic",
+"Semua": "All",
+"Keuangan": "Finance",
+"Pengolahan": "Processing",
+"Penjualan": "Sales",
+"Belum selesai": "Not completed",
+"Khusus pelaku usaha kelapa": "For coconut businesses",
+"Menyusun kas usaha": "Keeping a cash book",
+"Berbayar": "Paid",
+"Menyusun laporan keuangan": "Preparing financial reports",
+"Mengolah selai srikaya": "Making srikaya jam",
+"Mengolah tepung kelapa": "Making coconut flour",
+"Mengolah cuka kelapa": "Making coconut vinegar",
+"Mengolah coco bristle": "Making coco bristle",
+"Mengolah coco fiber dan cocopeat": "Making coco fiber and cocopeat",
+"Mengolah briket arang": "Making charcoal briquettes",
+"Mengolah asap cair": "Making liquid smoke",
+"Mengolah gula kelapa": "Making coconut sugar",
+"Persiapan ekspor": "Preparing for export",
+"Kalkulator HPP": "Production cost calculator",
+"Harga pokok produksi (HPP) adalah biaya untuk menghasilkan satu kilogram atau satu liter produk. Masukkan biaya sekali produksi untuk menghitungnya.": "Production cost is what it takes to make one kilogram or one liter of a product. Enter the costs of one batch to calculate it.",
+"Isi dengan contoh": "Fill in with an example",
+"Tepung kelapa": "Coconut flour",
+"Selai srikaya": "Srikaya jam",
+"Cuka kelapa": "Coconut vinegar",
+"Bahan baku (Rp)": "Raw materials (Rp)",
+"Tenaga kerja (Rp)": "Labor (Rp)",
+"Biaya lain (Rp)": "Other costs (Rp)",
+"Hasil produksi (kg atau liter)": "Amount produced (kg or liters)",
+"Harga jual per kg atau liter (Rp)": "Selling price per kg or liter (Rp)",
+"Angka contoh berasal dari Lampiran 5 dan dapat diganti sesuai usaha Anda.": "The example figures come from Appendix 5 and can be changed to match your business.",
+"HPP per kg atau liter": "Production cost per kg or liter",
+"Bahan baku": "Raw materials",
+"Tenaga kerja": "Labor",
+"Biaya lain": "Other costs",
+"Total biaya": "Total cost",
+"Laba per kg atau liter": "Profit per kg or liter",
+"Laba sekali produksi": "Profit per batch",
+"Rugi per kg atau liter": "Loss per kg or liter",
+"Rugi sekali produksi": "Loss per batch",
+"Harga jual sudah berada di atas HPP.": "The selling price is above the production cost.",
+"Harga jual sama dengan HPP sehingga belum menghasilkan laba.": "The selling price equals the production cost, so there is no profit yet.",
+"Harga jual masih di bawah HPP. Harga atau biaya produksi perlu disesuaikan.": "The selling price is still below the production cost. Adjust the price or the costs.",
+"Masukkan biaya dan jumlah hasil produksi.": "Enter the costs and the amount produced.",
+"Pelatihan produksi di desa": "Production training in the village",
+"Tim CocoInd mendampingi peserta langsung di lokasi usaha dan membawa peralatan yang dibutuhkan.": "The CocoInd team works with participants at their place of business and brings the equipment they need.",
+"Daftar pelatihan": "Sign up for training",
+"Tangan memegang cocopeat": "Hands holding cocopeat",
+"Tahapan pelatihan": "Training stages",
+"Pendataan awal": "Initial survey",
+"Peserta memilih produk berdasarkan bahan yang tersedia di desa dan minat masing-masing.": "Participants choose a product based on the materials available in the village and their own interests.",
+"Praktik produksi": "Production practice",
+"Peserta membuat produk bersama Tim CocoInd dengan memperhatikan keselamatan kerja dan penggunaan energi yang ramah lingkungan.": "Participants make the product with the CocoInd team, with attention to safety and environmentally friendly energy use.",
+"Penerapan ekonomi sirkular": "Applying the circular economy",
+"Sisa produksi dari satu UMKM disalurkan kepada UMKM lain sebagai bahan baku. Tim CocoInd menjadi penghubungnya.": "Leftovers from one MSME go to another as raw material, with the CocoInd team connecting them.",
+"Evaluasi": "Evaluation",
+"Hasil produksi ditinjau bersama untuk mengetahui bagian yang perlu diperbaiki.": "The results are reviewed together to find what needs improvement.",
+"Uji mutu dan izin usaha": "Quality testing and business permits",
+"Produk diuji sesuai standar yang berlaku, seperti SNI, lalu izin usahanya diurus sebelum dipasarkan.": "Products are tested against the applicable standards, such as SNI, and permits are arranged before they are sold.",
+"Pilihan pelatihan": "Training options",
+"Jalur dasar": "Basic track",
+"Untuk peserta yang baru memulai. Materinya mencakup perhitungan HPP dan pembuatan satu produk sederhana.": "For those just starting out. It covers calculating production cost and making one simple product.",
+"Jalur lanjutan": "Advanced track",
+"Untuk UMKM yang sudah berproduksi. Materinya mencakup mutu, sertifikasi, dan persiapan ekspor.": "For MSMEs already in production. It covers quality, certification, and preparing for export.",
+"Peserta tanpa jaringan internet": "Participants without internet access",
+"Pendaftaran dan pembaruan stok dibantu langsung oleh Tim CocoInd saat berkunjung ke desa.": "The CocoInd team helps with registration and stock updates in person when visiting the village.",
+"Pendaftaran": "Registration",
+"Nama pemilik atau usaha": "Name of owner or business",
+"Desa": "Village",
+"Status": "Status",
+"Petani kelapa": "Coconut farmer",
+"Pemilik UMKM": "MSME owner",
+"Calon pelaku usaha": "Future business owner",
+"Bagian kelapa yang ingin diolah": "Part of the coconut you want to process",
+"Belum ditentukan": "Not decided yet",
+"Jalur": "Track",
+"Dasar": "Basic",
+"Lanjutan": "Advanced",
+"Daftar": "Register",
+"Produk olahan kelapa Indragiri Hilir": "Coconut products from Indragiri Hilir",
+"Produk dibuat oleh UMKM setempat, dan pembayarannya diterima langsung oleh UMKM pembuatnya.": "The products are made by local MSMEs, and payment goes directly to the MSME that made them.",
+"Gula kelapa di piring kayu": "Coconut sugar on a wooden plate",
+"Saring menurut bagian kelapa": "Filter by part of the coconut",
+"Cari produk": "Search products",
+"Contoh: briket": "Example: briquettes",
+"Olahan santan, telur, dan gula.": "Made from coconut milk, eggs, and sugar.",
+"Pesan": "Order",
+"Ampas kelapa yang dikeringkan dan digiling.": "Coconut pulp, dried and ground.",
+"Hasil fermentasi air kelapa tua.": "Fermented from mature coconut water.",
+"Serat panjang dan kaku untuk sapu dan sikat.": "Long, stiff fibers for brooms and brushes.",
+"Serat sabut untuk tali, matras, dan jok.": "Husk fibers for rope, mattresses, and seats.",
+"Serbuk sabut untuk media tanam.": "Husk dust for growing plants.",
+"Briket arang": "Charcoal briquettes",
+"Arang tempurung cetak untuk memanggang.": "Molded shell charcoal for grilling.",
+"Asap cair": "Liquid smoke",
+"Hasil pengembunan asap tempurung.": "Condensed from coconut shell smoke.",
+"Gula kelapa": "Coconut sugar",
+"Nira yang dimasak hingga kental, lalu dicetak.": "Sap cooked until thick, then molded.",
+"Nama usaha dan stok merupakan contoh. Harga mengacu pada perhitungan di Lampiran 5.": "Business names and stock are examples. Prices are based on the calculations in Appendix 5.",
+"Pemesanan": "Place an order",
+"Pilih UMKM yang diinginkan, atau bagi pesanan ke beberapa UMKM sesuai stok masing-masing.": "Choose the MSME you want, or split the order among several MSMEs according to their stock.",
+"Produk": "Product",
+"Beli dari": "Buy from",
+"Semua UMKM": "All MSMEs",
+"dibagi sesuai stok": "split by stock",
+"Jumlah": "Quantity",
+"Alamat pengiriman": "Shipping address",
+"Nama penerima": "Recipient's name",
+"Nomor HP": "Phone number",
+"Alamat lengkap": "Full address",
+"Jalan, nomor, desa atau kelurahan": "Street, number, village or district",
+"Kabupaten atau kota": "City or regency",
+"Provinsi": "Province or state",
+"Kode pos": "Postal code",
+"Negara": "Country",
+"Catatan untuk UMKM": "Note for the MSME",
+"Boleh dikosongkan": "Optional",
+"Cara pembayaran": "Payment method",
+"Transfer bank": "Bank transfer",
+"Buat pesanan": "Place order",
+"Total, belum termasuk ongkir": "Total, before shipping",
+"Ulasan pembeli": "Buyer reviews",
+"Jangkauan pemasaran": "Where we sell",
+"Lokal": "Local",
+"Pesanan di Indragiri Hilir dikirim langsung oleh UMKM kepada pembeli.": "Orders within Indragiri Hilir are sent directly from the MSME to the buyer.",
+"Nasional": "National",
+"Barang dari beberapa UMKM dikumpulkan di titik kumpul desa, lalu dikirim bersama dari Tembilahan ke kota tujuan.": "Goods from several MSMEs are gathered at a village collection point, then shipped together from Tembilahan to the destination city.",
+"Ekspor": "Export",
+"Barang yang sudah terkumpul di Tembilahan dibawa ke Batam, lalu dikirim ke negara tujuan melalui eksportir mitra.": "Goods collected in Tembilahan are taken to Batam, then shipped to the destination country through a partner exporter.",
+"Pantau pesanan sejak dibuat hingga barang diterima.": "Track your orders from the moment they are placed until they arrive.",
+"Halaman ini masih berupa rancangan. Pesanan hanya tersimpan di perangkat ini dan tidak ada pembayaran sungguhan. Untuk mencoba alurnya, buka": "This page is a prototype. Orders are stored only on this device and no real payment is made. To try the process, open",
+", lalu masuk sebagai UMKM atau pengelola titik kumpul.": ", then log in as an MSME or the collection point manager.",
+"Halaman ini untuk UMKM yang sudah terdaftar. Di sini Anda dapat memeriksa pesanan, memperbarui stok, dan melihat penghasilan. Pengelola titik kumpul juga masuk melalui halaman ini.": "This page is for registered MSMEs. Here you can check orders, update stock, and view your income. Collection point managers also log in here.",
+"Masuk sebagai": "Log in as",
+"Titik kumpul Tembilahan": "Tembilahan collection point",
+"Masuk": "Log in",
+"Pada rancangan ini, pengguna cukup dipilih dari daftar contoh. Di website yang sebenarnya, setiap UMKM dan pengelola masuk dengan akunnya sendiri.": "In this prototype, you simply pick a user from the sample list. On the real website, every MSME and manager will log in with their own account.",
+"Program edukasi, pelatihan, dan pemasaran kelapa di Kabupaten Indragiri Hilir, Riau.": "A coconut education, training, and marketing program in Indragiri Hilir Regency, Riau.",
+"Halaman ini masih berupa rancangan. Formulir, pesanan, dan pembayaran belum sungguhan.": "This website is a prototype. The forms, orders, and payments are not real yet.",
+"Menu bawah": "Footer menu",
+"Sumber foto": "Photo sources",
+"Daging:": "Meat:",
+"Air:": "Water:",
+"Sabut:": "Husk:",
+"Tempurung:": "Shell:",
+"Nira:": "Sap:",
+"Selai srikaya:": "Srikaya jam:",
+"Tepung kelapa:": "Coconut flour:",
+"Cuka kelapa:": "Coconut vinegar:",
+"Briket arang:": "Charcoal briquettes:",
+"Asap cair:": "Liquid smoke:",
+"Gula kelapa:": "Coconut sugar:",
+"Pisahkan uang usaha dari uang rumah tangga": "Keep business money separate from household money",
+"Catat uang masuk dan keluar setiap hari": "Record money in and out every day",
+"Cocokkan catatan dengan sisa uang setiap minggu": "Check your records against the remaining cash every week",
+"Buat laporan laba rugi": "Prepare a profit and loss statement",
+"Hitung kebutuhan modal berikutnya": "Work out how much capital you need next",
+"Siapkan catatan untuk pengajuan pinjaman": "Prepare your records for a loan application",
+"Siapkan santan, telur, dan gula": "Prepare coconut milk, eggs, and sugar",
+"Masak dengan api kecil sambil terus diaduk": "Cook over low heat, stirring constantly",
+"Masukkan ke dalam stoples bersih": "Pour into clean jars",
+"Beri label dan tanggal produksi": "Add a label and the production date",
+"Kumpulkan ampas dari perasan santan": "Collect the pulp left from pressing coconut milk",
+"Keringkan dengan api kecil": "Dry it over low heat",
+"Giling hingga halus": "Grind until fine",
+"Kemas rapat agar tidak lembap": "Seal it tightly to keep out moisture",
+"Saring air kelapa tua": "Strain mature coconut water",
+"Tambahkan gula dan ragi": "Add sugar and yeast",
+"Masukkan biang cuka, lalu tunggu proses fermentasi": "Add the vinegar starter and let it ferment",
+"Panaskan sebentar, kemudian kemas dalam botol": "Heat briefly, then bottle",
+"Pilih sabut hijau yang panjang": "Choose long green husks",
+"Rendam agar serat mudah diurai": "Soak them so the fibers come apart easily",
+"Urai dengan mesin": "Separate the fibers by machine",
+"Jemur, lalu ikat": "Dry in the sun, then bundle",
+"Giling sabut dengan mesin": "Mill the husks by machine",
+"Pisahkan serat dari serbuknya": "Separate the fiber from the dust",
+"Jemur, lalu ayak": "Dry in the sun, then sift",
+"Pres serat dan kemas serbuknya": "Press the fiber and pack the dust",
+"Bersihkan dan keringkan tempurung": "Clean and dry the shells",
+"Bakar menjadi arang, giling, lalu ayak": "Burn into charcoal, grind, then sift",
+"Campurkan dengan perekat kanji": "Mix with starch binder",
+"Cetak dan keringkan": "Mold and dry",
+"Bakar tempurung di tungku tertutup": "Burn the shells in a closed kiln",
+"Alirkan asap ke pendingin": "Channel the smoke through a cooler",
+"Tampung cairan yang mengembun": "Collect the condensed liquid",
+"Pisahkan endapan tar": "Separate the tar that settles",
+"Saring nira segar": "Strain fresh sap",
+"Masak hingga mengental": "Cook until thick",
+"Tuang ke dalam cetakan": "Pour into molds",
+"Dinginkan, lalu kemas": "Cool, then pack",
+"Samakan mutu produk antar-UMKM": "Make product quality consistent across MSMEs",
+"Lengkapi izin usaha": "Complete the business permits",
+"Gabungkan produk agar jumlahnya mencukupi": "Combine products to reach the required volume",
+"Hubungi eksportir mitra atau daftar di InaExport": "Contact a partner exporter or register with InaExport",
+"Batalkan tanda selesai": "Mark as not complete",
+"Selesai": "Completed",
+"Produk tidak ditemukan. Coba kata lain atau pilih Semua.": "No products found. Try another word or choose All.",
+"Masukkan jumlah pesanan.": "Enter a quantity.",
+"Alamat di Indragiri Hilir dikirim langsung oleh UMKM.": "Addresses in Indragiri Hilir are served directly by the MSME.",
+"Pesanan ke luar Indragiri Hilir dikumpulkan di titik kumpul desa, lalu dikirim bersama dari Tembilahan.": "Orders outside Indragiri Hilir are gathered at a village collection point, then shipped together from Tembilahan.",
+"Pesanan ke luar negeri dikumpulkan di Tembilahan, lalu dikirim lewat Batam oleh eksportir mitra.": "International orders are collected in Tembilahan, then shipped through Batam by a partner exporter.",
+"stok habis": "out of stock",
+"Pesanan dibuat": "Order placed",
+"Disetujui UMKM": "Accepted by MSME",
+"Pembayaran diterima": "Payment received",
+"Di titik kumpul": "At collection point",
+"Barang dikirim": "Shipped",
+"Barang diterima": "Delivered",
+"Dikirim ke": "Ship to",
+"Dikerjakan oleh": "Fulfilled by",
+"Menunggu persetujuan UMKM": "Waiting for MSME approval",
+"Diproses UMKM": "Being prepared",
+"Ongkir gabungan dari Tembilahan": "Combined shipping from Tembilahan",
+"Total dengan ongkir": "Total with shipping",
+"Dikirim": "Shipped",
+"Barang sudah diterima": "I have received the goods",
+"Keluar": "Log out",
+"Penghasilan bulan ini": "Income this month",
+"Perkiraan laba bulan ini": "Estimated profit this month",
+"Isi HPP dulu": "Enter costs first",
+"Belum dibayar pembeli": "Awaiting payment",
+"Penilaian pembeli": "Buyer rating",
+"Belum ada": "None yet",
+"Pesanan masuk": "Incoming orders",
+"Alamat pembeli": "Buyer's address",
+"Jika diterima, Anda mendapat": "If accepted, you will receive",
+"Anda menerima": "You receive",
+"Terima pesanan": "Accept order",
+"Alasan jika menolak": "Reason for declining",
+"Stok tidak mencukupi": "Not enough stock",
+"Jadwal produksi sedang penuh": "Production schedule is full",
+"Alamat di luar jangkauan pengiriman": "Address is outside the delivery area",
+"Alasan lain": "Other reason",
+"Tolak pesanan": "Decline order",
+"Sudah diantar ke titik kumpul": "Delivered to the collection point",
+"Penghasilan enam bulan": "Income over six months",
+"Produk dan stok": "Products and stock",
+"HPP dapat dihitung dengan": "You can work out the production cost with the",
+"kalkulator di halaman Edukasi": "calculator on the Learn page",
+"Belum ada ulasan. Pembeli dapat memberi nilai setelah menerima barang.": "No reviews yet. Buyers can leave a rating after receiving their goods.",
+"Riwayat penjualan": "Sales history",
+"Pembeli dari Pekanbaru": "Buyer from Pekanbaru",
+"Pesanan ini ditolak UMKM. Anda dapat mengalihkannya ke UMKM lain jika stoknya mencukupi.": "The MSME declined this order. You can move it to another MSME if there is enough stock.",
+"Stok UMKM lain belum mencukupi.": "Other MSMEs do not have enough stock yet.",
+"Ditolak": "Declined",
+"Alihkan ke UMKM lain": "Move to another MSME",
+"Barang sudah di titik kumpul dan akan dikirim bersama oleh pengelola.": "The goods are at the collection point and the manager will ship them together.",
+"Menunggu ongkos kirim": "Waiting for shipping cost",
+"Barang disiapkan setelah pembeli membayar.": "Prepare the goods after the buyer has paid.",
+"Pengelola titik kumpul sedang menghitung ongkos kirim.": "The collection point manager is working out the shipping cost.",
+"Perlu ongkos kirim": "Needs shipping cost",
+"Menunggu barang": "Waiting for goods",
+"Siap dikirim": "Ready to ship",
+"Sudah dikirim": "Shipped",
+"Halaman ini memuat pesanan ke luar Indragiri Hilir yang sudah diterima semua UMKM.": "This page lists orders outside Indragiri Hilir that every MSME has accepted.",
+"Pesanan yang dikumpulkan": "Orders being collected",
+"Tujuan ekspor": "Export destination",
+"Dibawa ke Batam, lalu dikirim oleh eksportir mitra.": "Taken to Batam, then shipped by a partner exporter.",
+"Barang dari UMKM": "Goods from MSMEs",
+"Pesanan diterima": "Order accepted",
+"Ongkos kirim gabungan (Rp)": "Combined shipping cost (Rp)",
+"Simpan ongkir": "Save shipping cost",
+"Sudah sampai": "Arrived",
+"Belum sampai": "Not arrived yet",
+"Barang dapat dikirim setelah semua bagian sampai.": "The goods can be shipped once every part has arrived.",
+"Menunggu pembayaran": "Waiting for payment",
+"Pembayaran diteruskan kepada setiap UMKM sesuai bagiannya.": "Payment is passed on to each MSME according to its share.",
+"Nomor pengiriman ekspor": "Export shipment number",
+"Kirim bersama": "Ship together",
+"Ongkir belum ada": "No shipping cost yet",
+"Ongkos kirim (Rp)": "Shipping cost (Rp)",
+"Nomor resi": "Tracking number",
+"Tandai sudah dikirim": "Mark as shipped",
+"Stok produk ini sedang habis. Silakan pilih produk lain.": "This product is out of stock. Please choose another one.",
+"Ulasan": "Review",
+"Bagaimana mutu, kemasan, atau pengirimannya?": "How were the quality, packaging, or delivery?",
+"Kirim ulasan": "Submit review",
+"Penilaian Anda": "Your rating",
+"Belum ada pesanan yang perlu diproses.": "There are no orders to process.",
+"Belum ada pesanan.": "No orders yet.",
+"Balas ulasan": "Reply to review",
+"Kirim balasan": "Send reply",
+"Balasan Anda:": "Your reply:",
+"Balasan UMKM:": "MSME's reply:"
+};
+const kc=t=>{const x=tj(kap(t));return x===kap(t)?t:x[0].toLowerCase()+x.slice(1)},U='[\\d.,]+ (?:kg|liter)',R=(p,f)=>[new RegExp('^'+p+'$'),f];
+const PL=[
+R('Lihat (\\d+) produk',(_,n)=>`View ${n} product${n==='1'?'':'s'}`),
+R('(\\d+) dari (\\d+) materi selesai',(_,a,b)=>`${a} of ${b} lessons completed`),
+R(`Stok (${U})`,(_,a)=>'Stock '+a),R(`stok (${U})`,(_,a)=>'stock '+a),R(`([\\d.,]+) · stok (${U})`,(_,a,b)=>`${a} · stock ${b}`),
+R('Stok \\((kg|liter)\\)',(_,a)=>`Stock (${a})`),R('HPP \\(Rp per (kg|liter)\\)',(_,a)=>`Cost (Rp per ${a})`),
+R('Terima kasih, (.+)\\. Data sudah lengkap, tetapi belum terkirim karena halaman ini masih berupa rancangan\\.',(_,a)=>`Thank you, ${a}. Your details are complete, but they were not sent because this page is a prototype.`),
+R('Belum ada ulasan untuk (.+?)(?: dari (.+))?\\. Ulasan muncul setelah pembeli menerima barangnya\\.',(_,a,b)=>`No reviews yet for ${kc(a)}${b?' from '+b:''}. Reviews appear after buyers receive their goods.`),
+R(`Stok yang tersedia (${U})\\. Kekurangan (${U}) (.+)\\.`,(_,a,b,c)=>`Available stock: ${a}. The remaining ${b} ${c.startsWith('dapat')?'can be supplied by other MSMEs if you choose All MSMEs':'will come from the next production run'}.`),
+R('Dari (.+)',(_,a)=>'From '+a),R('Catatan: (.+)',(_,a)=>'Note: '+a),R('Alasan: (.+)',(_,a)=>'Reason: '+kc(a)),
+R('Sudah dialihkan ke (.+)\\.',(_,a)=>`Moved to ${a.replace(/ dan /g,' and ')}.`),
+R('Ongkir (Rp.+)',(_,a)=>'Shipping '+a),R(', ditambah ongkir (Rp.+)\\.',(_,a)=>`, plus ${a} for shipping.`),
+R('Nomor resi (.+)\\. Menunggu pembeli menerima barang\\.',(_,a)=>`Tracking number ${a}. Waiting for the buyer to receive the goods.`),R('Nomor resi (.+)',(_,a)=>'Tracking number '+a),
+R('Bayar dengan (.+)',(_,a)=>'Pay by '+(a==='QRIS'?a:kc(a))),R('Beri nilai untuk (.+)',(_,a)=>'Rate '+a),
+R('(\\d) bintang',(_,a)=>`${a} star${a==='1'?'':'s'}`),R('([\\d.,]+) dari 5( bintang)?',(_,a,b)=>`${a} out of 5${b?' stars':''}`),R('([\\d.,]+) \\((\\d+) ulasan\\)',(_,a,b)=>`${a} (${b} review${b==='1'?'':'s'})`),
+R('Penghasilan dihitung dari pesanan yang sudah dibayar, tanpa ongkos kirim\\.(?: Laba belum mencakup (.+) karena HPP-nya belum diisi\\.)? Riwayat penjualan di halaman ini adalah contoh\\.',(_,a)=>`Income is counted from paid orders, without shipping.${a?` Profit does not yet include ${a.split(' dan ').map(kc).join(' and ')} because the production cost has not been entered.`:''} The sales history on this page is an example.`),
+R(`(.+), (${U})`,(m,a,b)=>KM[a]?`${KM[a]}, ${b}`:m),R('(.+) · (\\d.+)',(m,a,b)=>KM[a]?`${KM[a]} · ${b}`:m)];
+const tj=t=>{if(Object.hasOwn(KM,t))return KM[t];for(const [p,f] of PL){const m=t.match(p);if(m)return f(...m)}return t};
+const AS=new WeakMap(),AT=['placeholder','alt','aria-label'];
+const alih=(n,get,set,key)=>{const d=get();if(!d)return;let c=AS.get(n);if(!c)AS.set(n,c={});const x=c[key];
+ if(bhs==='en'){if(x&&x.t===d)return;const i=d.replace(/\s+/g,' ').trim(),t=i&&tj(i);if(i&&t!==i){const h=d.match(/^\s*/)[0]+t+d.match(/\s*$/)[0];c[key]={o:d,t:h};set(h)}}
+ else if(x&&x.t===d){set(x.o);delete c[key]}};
+const terjemah=akar=>{const el=e=>{for(const a of AT)if(e.hasAttribute(a))alih(e,()=>e.getAttribute(a),v=>e.setAttribute(a,v),a)},
+ tx=n=>{const p=n.parentElement;if(!p||p.closest('script,style,[data-asli]'))return;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);alih(n,()=>n.data,v=>{n.data=v},'t')};
+ if(akar.nodeType===3)return tx(akar);if(akar.nodeType!==1)return;el(akar);const w=document.createTreeWalker(akar,5);let n;while(n=w.nextNode())n.nodeType===3?tx(n):el(n)};
+new MutationObserver(M=>{if(bhs==='en')M.forEach(m=>m.type==='childList'?m.addedNodes.forEach(terjemah):terjemah(m.target))}).observe(document.body,{childList:true,subtree:true,characterData:true});
 
 /* Produk: harga dari Lampiran 5, UMKM dan stok contoh */
 const P=[
@@ -402,11 +780,11 @@ $('formDaftar').addEventListener('submit',e=>{e.preventDefault();const s=$('stDa
 
 /* Pasar */
 let UL=[];
-const rata=a=>a.reduce((x,u)=>x+u.b,0)/a.length,des=n=>n.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
+const rata=a=>a.reduce((x,u)=>x+u.b,0)/a.length,des=n=>n.toLocaleString(lok(),{minimumFractionDigits:1,maximumFractionDigits:1});
 const bin=n=>`<span class="bin" role="img" aria-label="${n} dari 5 bintang">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`;
 const ringkas=a=>a.length?`<span class="bin">★</span> ${des(rata(a))} (${a.length} ulasan)`:'';
 let bag='semua';
-const rak=()=>{const q=$('cari').value.trim().toLowerCase(),r=P.filter(p=>(bag==='semua'||p.b===bag)&&(p.n+' '+p.d+' '+p.b).toLowerCase().includes(q));
+const rak=()=>{const q=$('cari').value.trim().toLowerCase(),r=P.filter(p=>(bag==='semua'||p.b===bag)&&(p.n+' '+p.d+' '+p.b+(bhs==='en'?' '+tj(p.n)+' '+tj(p.d)+' '+tj(kap(p.b)):'')).toLowerCase().includes(q));
   $('rak').innerHTML=r.map(p=>`<article class="brg"><img class="foto" src="${FOTO[p.id]}" data-f="${p.id}" alt="${p.n}" loading="lazy"><div class="ket"><h3>${p.n}</h3><p>${p.d}</p><div class="hrg">${rp(p.h)}<small> per ${p.u}</small></div>${UL.some(u=>u.p===p.id)?`<p class="kecil">${ringkas(UL.filter(u=>u.p===p.id))}</p>`:''}<p class="kecil">Stok ${ang(stok(p))} ${p.u}<br>Dari ${p.s.map(x=>x[0]).join(', ')}</p><button class="btn" type="button" data-id="${p.id}">Pesan</button></div></article>`).join('')||'<p>Produk tidak ditemukan. Coba kata lain atau pilih Semua.</p>'};
 const pilP=()=>document.querySelectorAll('#pilPasar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===bag));
 pil('pilPasar',['semua','daging','air','sabut','tempurung','nira'],()=>bag,k=>{bag=k;rak()});
@@ -422,7 +800,7 @@ const hitungBagi=()=>{const p=P.find(x=>x.id===$('pProduk').value),S=p.s.filter(
 const bagi=()=>{
   const {p,t,m,q,r}=hitungBagi();$('stPesan').hidden=true;
   const ul=UL.filter(u=>u.p===p.id&&(!pu||u.n===pu));
-  $('ulasan').innerHTML=`<h3 style="margin-bottom:8px">Ulasan pembeli</h3>${ul.length?`<p style="margin-bottom:10px">${ringkas(ul)}</p>`+ul.slice(0,5).map(u=>`<div class="ulas"><div><b>${u.n}</b>${bin(u.b)}</div>${u.k?`<p>${esc(u.k)}</p>`:''}<p class="kecil">${esc(u.a[0])}*** · ${tgl(u.t)}</p>${u.r?`<p class="balas"><b>Balasan UMKM:</b> ${esc(u.r)}</p>`:''}</div>`).join(''):`<p class="kecil">Belum ada ulasan untuk ${p.n.toLowerCase()}${pu?' dari '+pu:''}. Ulasan muncul setelah pembeli menerima barangnya.</p>`}`;
+  $('ulasan').innerHTML=`<h3 style="margin-bottom:8px">Ulasan pembeli</h3>${ul.length?`<p style="margin-bottom:10px">${ringkas(ul)}</p>`+ul.slice(0,5).map(u=>`<div class="ulas"><div><b>${u.n}</b>${bin(u.b)}</div>${u.k?`<p data-asli>${esc(u.k)}</p>`:''}<p class="kecil">${esc(u.a[0])}*** · ${tgl(u.t)}</p>${u.r?`<p class="balas"><b>Balasan UMKM:</b> ${esc(u.r)}</p>`:''}</div>`).join(''):`<p class="kecil">Belum ada ulasan untuk ${p.n.toLowerCase()}${pu?' dari '+pu:''}. Ulasan muncul setelah pembeli menerima barangnya.</p>`}`;
   if(!m){$('bagi').innerHTML='<p>Masukkan jumlah pesanan.</p>';return}
   $('bagi').innerHTML=`<h3>${p.n}, ${ang(q)} ${p.u}</h3>${r.map(o=>`<div class="bar"><div><b>${o.n}</b><span>${ang(o.v)} ${p.u} · ${rp(o.v*p.h)}</span></div><u><i style="width:${o.s?o.v/o.s*100:0}%"></i></u><span class="kecil">Stok ${ang(o.s)} ${p.u}</span></div>`).join('')}${m>t?`<p class="status">Stok yang tersedia ${ang(t)} ${p.u}. Kekurangan ${ang(m-t)} ${p.u} ${pu&&stok(p)>t?'dapat dipenuhi UMKM lain jika Anda memilih Semua UMKM':'dipenuhi pada produksi berikutnya'}.</p>`:''}<div class="total"><span>Total, belum termasuk ongkir</span><span>${rp(q*p.h)}</span></div>`;
 };
@@ -433,39 +811,45 @@ $('rak').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 /* Pesanan dan ruang UMKM (tersimpan di perangkat ini) */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const NS=['Menunggu persetujuan UMKM','Menunggu pembayaran','Diproses UMKM','Dikirim','Selesai'],LS=['Pesanan dibuat','Disetujui UMKM','Pembayaran diterima','Barang dikirim','Barang diterima'];
+const asing=n=>!/^\s*(indonesia)?\s*$/i.test(n),jalur=a=>asing(a.neg)?'ekspor':/indragiri\s+hilir|inhil|tembilahan/i.test(a.kota)?'lokal':'nasional';
+const luar=o=>jalur(o.a)!=='lokal',TK='Titik kumpul Tembilahan',LK=[...LS.slice(0,3),'Di titik kumpul',...LS.slice(3)];
+const tahap=(o,g)=>g.s<0?-1:luar(o)&&(g.s>2||g.s===2&&g.k)?g.s+1:g.s;
+const ketS=(o,g)=>g.s<0?'Ditolak':luar(o)?g.s===1&&o.ok==null?'Menunggu ongkos kirim':g.s===2&&g.k?'Di titik kumpul':NS[g.s]:NS[g.s];
 const kini=new Date(),hari=n=>new Date(kini.getFullYear(),kini.getMonth(),kini.getDate()-n,9).getTime();
-const tgl=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const tgl=t=>new Date(t).toLocaleDateString(bhs==='en'?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric'});
 P.forEach(p=>p.awal=p.s.map(x=>x[1]));
 const contoh=()=>[
- {id:'CI-1001',t:hari(3),p:'briket',ku:true,a:{nama:'Toko Bara Nusantara',hp:'0812-555-0101',jalan:'Jalan Contoh No. 5',kota:'Pekanbaru',prov:'Riau',pos:'28111',neg:'Indonesia',cat:'',bayar:'Transfer bank'},g:[{n:'Arang Parit',v:300,s:3,o:240000,r:'CONTOH123'},{n:'Bara Inhil',v:200,s:2,o:180000,r:''}]},
+ {id:'CI-1001',t:hari(3),p:'briket',ku:true,a:{nama:'Toko Bara Nusantara',hp:'0812-555-0101',jalan:'Jalan Contoh No. 5',kota:'Pekanbaru',prov:'Riau',pos:'28111',neg:'Indonesia',cat:'',bayar:'Transfer bank'},ok:420000,g:[{n:'Arang Parit',v:300,s:2,k:1,o:0,r:''},{n:'Bara Inhil',v:200,s:2,o:0,r:''}]},
+ {id:'CI-1000',t:hari(4),p:'gula',ku:true,a:{nama:'Toko Oleh-oleh Contoh',hp:'0812-555-0100',jalan:'Jalan Contoh No. 2',kota:'Indragiri Hilir',prov:'Riau',pos:'29211',neg:'Indonesia',cat:'',bayar:'QRIS'},g:[{n:'Nira Tempuling',v:25,s:3,o:20000,r:'CONTOH123'}]},
  {id:'CI-1002',t:hari(1),p:'fiber',a:{nama:'Matras Sejahtera',hp:'0812-555-0102',jalan:'Jalan Contoh No. 12',kota:'Jambi',prov:'Jambi',pos:'36111',neg:'Indonesia',cat:'Mohon dipres jadi bal',bayar:'Transfer bank'},g:[{n:'Serat Gaung',v:350,s:0,o:0,r:''},{n:'Sabut Hijau',v:250,s:0,o:0,r:''}]},
  {id:'CI-1003',t:hari(1),p:'tepung',a:{nama:'Dapur Roti Pagi',hp:'0812-555-0103',jalan:'Jalan Contoh No. 8',kota:'Batam',prov:'Kepulauan Riau',pos:'29411',neg:'Indonesia',cat:'',bayar:'QRIS'},g:[{n:'Dapur Santan Mandah',v:15,s:0,o:0,r:''}]}];
 let D={o:contoh(),st:{},hpp:{tepung:26094,srikaya:98550,cuka:26750},no:1004},usaha='';
-try{const x=JSON.parse(localStorage.getItem('cocoind-toko'));if(x&&Array.isArray(x.o))D=x}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('cocoind-toko2'));if(x&&Array.isArray(x.o))D=x}catch(e){}
 const terapStok=()=>{P.forEach(p=>p.s.forEach(x=>{const k=p.id+'|'+x[0];if(k in D.st)x[1]=D.st[k]}));UL=D.o.flatMap(o=>o.g.map((g,i)=>g.u?{...g.u,n:g.n,p:o.p,a:o.a.nama,id:o.id+'|'+i}:null).filter(Boolean)).sort((a,b)=>b.t-a.t)};
-const simpan=()=>{try{localStorage.setItem('cocoind-toko',JSON.stringify(D))}catch(e){}terapStok();rak();penjual();bagi()};
+const simpan=()=>{try{localStorage.setItem('cocoind-toko2',JSON.stringify(D))}catch(e){}terapStok();rak();penjual();bagi()};
 terapStok();rak();penjual();bagi();
 const prod=id=>P.find(p=>p.id===id),nilai=(o,g)=>g.v*prod(o.p).h;
 const alamat=a=>`${esc(a.nama)}<br>${esc(a.hp)}<br>${esc(a.jalan)}<br>${esc(a.kota)}, ${esc(a.prov)} ${esc(a.pos)}<br>${esc(a.neg)}${a.cat?`<br>Catatan: ${esc(a.cat)}`:''}`;
 
 const tolakan=(o,n)=>o.g.some(g=>g.n===n&&g.s<0);
 const cadangan=(o,g)=>{const c=prod(o.p).s.filter(x=>!tolakan(o,x[0])&&x[1]>0).sort((a,b)=>b[1]-a[1]);if(c.reduce((a,x)=>a+x[1],0)<g.v)return null;let k=g.v;const h=[];for(const x of c){if(!k)break;const v=Math.min(k,x[1]);h.push([x[0],v]);k-=v}return h};
-const pesanan=()=>{const L=D.o.filter(o=>o.ku);const ns=g=>g.s<0?'Ditolak':NS[g.s];
- $('daftarPesanan').innerHTML=L.map(o=>{const p=prod(o.p),A=o.g.filter(g=>g.s>=0),m=A.length?Math.min(...A.map(g=>g.s)):-1,br=A.reduce((a,g)=>a+nilai(o,g),0),ok=A.reduce((a,g)=>a+g.o,0),q=(A.length?A:o.g).reduce((a,g)=>a+g.v,0);
+const ruteTeks={lokal:'Alamat di Indragiri Hilir dikirim langsung oleh UMKM.',nasional:'Pesanan ke luar Indragiri Hilir dikumpulkan di titik kumpul desa, lalu dikirim bersama dari Tembilahan.',ekspor:'Pesanan ke luar negeri dikumpulkan di Tembilahan, lalu dikirim lewat Batam oleh eksportir mitra.'};
+const pesanan=()=>{const L=D.o.filter(o=>o.ku);
+ $('daftarPesanan').innerHTML=L.map(o=>{const p=prod(o.p),A=o.g.filter(g=>g.s>=0),m=A.length?Math.min(...A.map(g=>g.s)):-1,lu=luar(o),th=A.length?Math.min(...A.map(g=>tahap(o,g))):-1,ST=lu?LK:LS,siap=lu?o.ok!=null:m>0,br=A.reduce((a,g)=>a+nilai(o,g),0),ok=lu?o.ok||0:A.reduce((a,g)=>a+g.o,0),q=(A.length?A:o.g).reduce((a,g)=>a+g.v,0);
   return `<article class="kartu"><header><b>${p.n}, ${ang(q)} ${p.u}</b><span>${o.id} · ${tgl(o.t)}</span></header>
-  ${m<0?'<p class="status">Pesanan ini ditolak UMKM. Anda dapat mengalihkannya ke UMKM lain jika stoknya mencukupi.</p>':''}<ol class="langkah"${m<0?' hidden':''}>${LS.map((l,i)=>`<li class="${i<=m?'ok':''} ${i===m?'kini':''}">${l}</li>`).join('')}</ol>
-  <div class="rinci"><div><h3>Dikirim ke</h3><p>${alamat(o.a)}</p></div>
-  <div><h3>Dikerjakan oleh</h3>${o.g.map((g,i)=>`<div class="bagian"><div><b>${esc(g.n)}</b><span>${ns(g)}</span></div><div class="kecil"><span>${ang(g.v)} ${p.u} · ${rp(nilai(o,g))}</span><span>${g.s<0?'':g.s?'Ongkir '+rp(g.o):'Ongkir belum ada'}</span></div>${g.s<0?`<p class="kecil">Alasan: ${esc(g.x)}</p>${g.al?`<p class="kecil">Sudah dialihkan ke ${esc(g.al)}.</p>`:cadangan(o,g)?`<button class="btn garis" type="button" data-alih="${o.id}|${i}">Alihkan ke UMKM lain</button>`:'<p class="kecil">Stok UMKM lain belum mencukupi.</p>'}`:''}${g.r?`<span class="kecil">Nomor resi ${esc(g.r)}</span>`:''}${g.s===3?`<button class="btn garis" type="button" data-terima="${o.id}|${i}">Barang sudah diterima</button>`:''}${g.s===4?g.u?`<div class="ulas" style="border:0"><div><span>Penilaian Anda</span>${bin(g.u.b)}</div>${g.u.k?`<p>${esc(g.u.k)}</p>`:''}${g.u.r?`<p class="balas"><b>Balasan UMKM:</b> ${esc(g.u.r)}</p>`:''}</div>`:`<form class="nilai" data-nilai="${o.id}|${i}"><fieldset class="bintang"><legend>Beri nilai untuk ${esc(g.n)}</legend>${[1,2,3,4,5].map(n=>`<label>★<input type="radio" name="b" value="${n}" aria-label="${n} bintang" required></label>`).join('')}</fieldset><label>Ulasan<textarea name="k" maxlength="400" placeholder="Bagaimana mutu, kemasan, atau pengirimannya?"></textarea></label><button class="btn">Kirim ulasan</button></form>`:''}</div>`).join('')}
-  <div class="total"><span>${m>0?'Total dengan ongkir':'Total, belum termasuk ongkir'}</span><span>${rp(br+ok)}</span></div>
-  ${m===1?`<p style="margin-top:12px"><button class="btn" type="button" data-bayar="${o.id}">Bayar dengan ${esc(o.a.bayar)}</button></p><p class="kecil" style="margin-top:8px">Pembayaran diteruskan kepada setiap UMKM sesuai bagiannya.</p>`:''}</div></div></article>`}).join('')||'<p>Belum ada pesanan. <a href="#pasar">Buka katalog</a></p>'};
+  ${m<0?'<p class="status">Pesanan ini ditolak UMKM. Anda dapat mengalihkannya ke UMKM lain jika stoknya mencukupi.</p>':''}<ol class="langkah" style="--n:${ST.length}"${m<0?' hidden':''}>${ST.map((l,i)=>`<li class="${i<=th?'ok':''} ${i===th?'kini':''}">${l}</li>`).join('')}</ol>
+  <div class="rinci"><div><h3>Dikirim ke</h3><p>${alamat(o.a)}</p><p class="kecil" style="margin-top:10px">${ruteTeks[jalur(o.a)]}</p></div>
+  <div><h3>Dikerjakan oleh</h3>${o.g.map((g,i)=>`<div class="bagian"><div><b>${esc(g.n)}</b><span>${ketS(o,g)}</span></div><div class="kecil"><span>${ang(g.v)} ${p.u} · ${rp(nilai(o,g))}</span><span>${g.s<0||lu?'':g.s?'Ongkir '+rp(g.o):'Ongkir belum ada'}</span></div>${g.s<0?`<p class="kecil">Alasan: ${esc(g.x)}</p>${g.al?`<p class="kecil">Sudah dialihkan ke ${esc(g.al)}.</p>`:cadangan(o,g)?`<button class="btn garis" type="button" data-alih="${o.id}|${i}">Alihkan ke UMKM lain</button>`:'<p class="kecil">Stok UMKM lain belum mencukupi.</p>'}`:''}${g.r?`<span class="kecil">Nomor resi ${esc(g.r)}</span>`:''}${g.s===3?`<button class="btn garis" type="button" data-terima="${o.id}|${i}">Barang sudah diterima</button>`:''}${g.s===4?g.u?`<div class="ulas" style="border:0"><div><span>Penilaian Anda</span>${bin(g.u.b)}</div>${g.u.k?`<p data-asli>${esc(g.u.k)}</p>`:''}${g.u.r?`<p class="balas"><b>Balasan UMKM:</b> ${esc(g.u.r)}</p>`:''}</div>`:`<form class="nilai" data-nilai="${o.id}|${i}"><fieldset class="bintang"><legend>Beri nilai untuk ${esc(g.n)}</legend>${[1,2,3,4,5].map(n=>`<label>★<input type="radio" name="b" value="${n}" aria-label="${n} bintang" required></label>`).join('')}</fieldset><label>Ulasan<textarea name="k" maxlength="400" placeholder="Bagaimana mutu, kemasan, atau pengirimannya?"></textarea></label><button class="btn">Kirim ulasan</button></form>`:''}</div>`).join('')}
+  ${lu&&siap?`<div class="bagian"><div><span>Ongkir gabungan dari Tembilahan</span><span>${rp(ok)}</span></div></div>`:''}<div class="total"><span>${siap?'Total dengan ongkir':'Total, belum termasuk ongkir'}</span><span>${rp(br+ok)}</span></div>
+  ${m===1&&!siap?'<p class="kecil" style="margin-top:10px">Pengelola titik kumpul sedang menghitung ongkos kirim.</p>':''}${m===1&&siap?`<p style="margin-top:12px"><button class="btn" type="button" data-bayar="${o.id}">Bayar dengan ${esc(o.a.bayar)}</button></p><p class="kecil" style="margin-top:8px">Pembayaran diteruskan kepada setiap UMKM sesuai bagiannya.</p>`:''}</div></div></article>`}).join('')||'<p>Belum ada pesanan. <a href="#pasar">Buka katalog</a></p>'};
 $('daftarPesanan').addEventListener('click',e=>{const b=e.target.closest('[data-bayar],[data-terima],[data-alih]');if(!b)return;
  if(b.dataset.bayar)D.o.find(o=>o.id===b.dataset.bayar).g.forEach(g=>{if(g.s===1){g.s=2;g.t=Date.now()}});
- if(b.dataset.alih){const [id,i]=b.dataset.alih.split('|'),o=D.o.find(o=>o.id===id),g=o.g[i],h=cadangan(o,g);if(h){h.forEach(([n,v])=>{D.st[o.p+'|'+n]=prod(o.p).s.find(x=>x[0]===n)[1]-v;o.g.push({n,v,s:0,o:0,r:''})});g.al=h.map(x=>x[0]).join(' dan ')}}
+ if(b.dataset.alih){const [id,i]=b.dataset.alih.split('|'),o=D.o.find(o=>o.id===id),g=o.g[i],h=cadangan(o,g);if(h){h.forEach(([n,v])=>{D.st[o.p+'|'+n]=prod(o.p).s.find(x=>x[0]===n)[1]-v;o.g.push({n,v,s:0,o:0,r:''})});g.al=h.map(x=>x[0]).join(' dan ');delete o.ok}}
  if(b.dataset.terima){const [id,i]=b.dataset.terima.split('|');D.o.find(o=>o.id===id).g[i].s=4}
  simpan();pesanan()});
 $('daftarPesanan').addEventListener('submit',e=>{e.preventDefault();const f=e.target,[id,i]=f.dataset.nilai.split('|'),d=new FormData(f);
  D.o.find(o=>o.id===id).g[i].u={b:+d.get('b'),k:d.get('k').trim(),t:Date.now(),r:''};simpan();pesanan()});
-$('aNegara').addEventListener('input',()=>{$('infoEkspor').hidden=/^\s*(indonesia)?\s*$/i.test($('aNegara').value)});
+for(const i of ['aKota','aNegara'])$(i).addEventListener('input',()=>{const a={kota:$('aKota').value,neg:$('aNegara').value},w=$('infoJalur');w.hidden=!a.kota.trim()&&!asing(a.neg);w.textContent=ruteTeks[jalur(a)]});
 $('formPesan').addEventListener('submit',e=>{e.preventDefault();const p=prod($('pProduk').value),r=hitungBagi().r.filter(x=>x.v>0),w=$('stPesan');
  if(!r.length){w.hidden=false;w.textContent='Stok produk ini sedang habis. Silakan pilih produk lain.';return}
  const v=i=>$(i).value.trim();
@@ -473,32 +857,42 @@ $('formPesan').addEventListener('submit',e=>{e.preventDefault();const p=prod($('
  r.forEach(x=>{D.st[p.id+'|'+x.n]=x.s-x.v});simpan();location.hash='pesanan'});
 
 const semuaUsaha=[...new Set(P.flatMap(p=>p.s.map(x=>x[0])))].sort();
-$('uPilih').innerHTML=semuaUsaha.map(n=>`<option${n==='Dapur Santan Mandah'?' selected':''}>${n}</option>`).join('');
+$('uPilih').innerHTML=semuaUsaha.map(n=>`<option${n==='Dapur Santan Mandah'?' selected':''}>${n}</option>`).join('')+`<option>${TK}</option>`;
 const PB=['Toko Oleh-oleh Tembilahan','Warung Parit','Pembeli dari Pekanbaru'],FK=[.35,.3,.42,.28,.36,.25];
 const penjualan=n=>{const h=[];
  P.forEach((p,j)=>p.s.forEach((x,k)=>{if(x[0]!==n)return;for(let m=0;m<6;m++)h.push({t:new Date(kini.getFullYear(),kini.getMonth()-m,Math.min(m?12+j:3,kini.getDate()+(m?28:0)),9).getTime(),p,v:Math.max(1,Math.round(p.awal[k]*FK[(m+j)%6])),b:PB[(m+k)%3]})}));
  D.o.forEach(o=>o.g.forEach(g=>{if(g.n===n&&g.s>=2)h.push({t:g.t||o.t,p:prod(o.p),v:g.v,b:o.a.nama})}));
  return h.sort((a,b)=>b.t-a.t)};
 const kb=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()};
-const ruang=()=>{$('ruangMasuk').hidden=!!usaha;$('ruangUsaha').hidden=!usaha;if(!usaha)return;
+const ruang=()=>{$('ruangMasuk').hidden=!!usaha;$('ruangUsaha').hidden=!usaha;if(!usaha)return;if(usaha===TK)return titik();
  const H=penjualan(usaha),kbi=kb(kini),jml=a=>a.reduce((x,y)=>x+y.v*y.p.h,0),ini=H.filter(x=>kb(x.t)===kbi),
  tunggu=D.o.flatMap(o=>o.g.filter(g=>g.n===usaha&&g.s>=0&&g.s<2).map(g=>nilai(o,g))).reduce((a,b)=>a+b,0),
- bln=[5,4,3,2,1,0].map(m=>({l:new Date(kini.getFullYear(),kini.getMonth()-m,1).toLocaleDateString('id-ID',{month:'short'}),v:jml(H.filter(x=>kb(x.t)===kbi-m))})),mx=Math.max(...bln.map(b=>b.v),1),
+ bln=[5,4,3,2,1,0].map(m=>({l:new Date(kini.getFullYear(),kini.getMonth()-m,1).toLocaleDateString(lok(),{month:'short'}),v:jml(H.filter(x=>kb(x.t)===kbi-m))})),mx=Math.max(...bln.map(b=>b.v),1),
  ulm=UL.filter(u=>u.n===usaha),milik=P.filter(p=>p.s.some(x=>x[0]===usaha)),ada=ini.filter(x=>D.hpp[x.p.id]>0),laba=ada.reduce((a,x)=>a+x.v*(x.p.h-D.hpp[x.p.id]),0),kurang=milik.filter(p=>!(D.hpp[p.id]>0)),
  msk=D.o.flatMap(o=>o.g.map((g,i)=>({o,g,i}))).filter(x=>x.g.n===usaha&&x.g.s>=0&&x.g.s<4);
  $('ruangUsaha').innerHTML=`<section class="band lunak"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center;margin-bottom:22px"><h1>${usaha}</h1><button class="btn garis" type="button" data-keluar="1">Keluar</button></div>
  <dl class="angka"><div><dt>Penghasilan bulan ini</dt><dd>${rp(jml(ini))}</dd></div><div><dt>Perkiraan laba bulan ini</dt><dd>${ada.length?rp(laba):'Isi HPP dulu'}</dd></div><div><dt>Belum dibayar pembeli</dt><dd>${rp(tunggu)}</dd></div><div><dt>Penilaian pembeli</dt><dd>${ulm.length?des(rata(ulm))+' dari 5':'Belum ada'}</dd></div></dl>
  <p class="kecil" style="margin-top:16px">Penghasilan dihitung dari pesanan yang sudah dibayar, tanpa ongkos kirim.${ada.length&&kurang.length?` Laba belum mencakup ${kurang.map(p=>p.n.toLowerCase()).join(' dan ')} karena HPP-nya belum diisi.`:''} Riwayat penjualan di halaman ini adalah contoh.</p></section>
- <section class="band masukan"><h2>Pesanan masuk</h2>${msk.map(({o,g,i})=>{const p=prod(o.p),k=o.id+'|'+i;return `<article class="kartu"><header><b>${p.n}, ${ang(g.v)} ${p.u}</b><span>${o.id} · ${tgl(o.t)}</span></header><div class="rinci"><div><h3>Alamat pembeli</h3><p>${alamat(o.a)}</p></div><div><h3>${NS[g.s]}</h3><p>${g.s?'Anda menerima':'Jika diterima, Anda mendapat'} <b>${rp(nilai(o,g))}</b>${g.s?`, ditambah ongkir ${rp(g.o)}`:''}.</p>
- ${g.s===0?`<form class="isian" data-ongkir="${k}" style="margin-top:12px"><label>Ongkos kirim (Rp)<input type="number" min="0" inputmode="numeric" required></label><button class="btn">Terima pesanan</button></form><form class="isian" data-tolak="${k}" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--garis)"><label>Alasan jika menolak<select><option>Stok tidak mencukupi</option><option>Jadwal produksi sedang penuh</option><option>Alamat di luar jangkauan pengiriman</option><option>Alasan lain</option></select></label><button class="btn garis">Tolak pesanan</button></form>`:g.s===1?'<p class="kecil" style="margin-top:8px">Barang disiapkan setelah pembeli membayar.</p>':g.s===2?`<form class="isian" data-resi="${k}" style="margin-top:12px"><label>Nomor resi<input required></label><button class="btn">Tandai sudah dikirim</button></form>`:`<p class="kecil" style="margin-top:8px">Nomor resi ${esc(g.r)}. Menunggu pembeli menerima barang.</p>`}</div></div></article>`}).join('')||'<p>Belum ada pesanan yang perlu diproses.</p>'}</section>
+ <section class="band masukan"><h2>Pesanan masuk</h2>${msk.map(({o,g,i})=>{const p=prod(o.p),k=o.id+'|'+i;return `<article class="kartu"><header><b>${p.n}, ${ang(g.v)} ${p.u}</b><span>${o.id} · ${tgl(o.t)}</span></header><div class="rinci"><div><h3>Alamat pembeli</h3><p>${alamat(o.a)}</p><p class="kecil" style="margin-top:10px">${ruteTeks[jalur(o.a)]}</p></div><div><h3>${ketS(o,g)}</h3><p>${g.s?'Anda menerima':'Jika diterima, Anda mendapat'} <b>${rp(nilai(o,g))}</b>${g.s&&!luar(o)?`, ditambah ongkir ${rp(g.o)}`:''}.</p>
+ ${g.s===0?`<form class="isian" data-ongkir="${k}" style="margin-top:12px">${luar(o)?'':'<label>Ongkos kirim (Rp)<input type="number" min="0" inputmode="numeric" required></label>'}<button class="btn">Terima pesanan</button></form><form class="isian" data-tolak="${k}" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--garis)"><label>Alasan jika menolak<select><option>Stok tidak mencukupi</option><option>Jadwal produksi sedang penuh</option>${luar(o)?'':'<option>Alamat di luar jangkauan pengiriman</option>'}<option>Alasan lain</option></select></label><button class="btn garis">Tolak pesanan</button></form>`:g.s===1?'<p class="kecil" style="margin-top:8px">Barang disiapkan setelah pembeli membayar.</p>':g.s===2&&luar(o)?g.k?'<p class="kecil" style="margin-top:8px">Barang sudah di titik kumpul dan akan dikirim bersama oleh pengelola.</p>':`<form class="isian" data-antar="${k}" style="margin-top:12px"><button class="btn">Sudah diantar ke titik kumpul</button></form>`:g.s===2?`<form class="isian" data-resi="${k}" style="margin-top:12px"><label>Nomor resi<input required></label><button class="btn">Tandai sudah dikirim</button></form>`:`<p class="kecil" style="margin-top:8px">Nomor resi ${esc(g.r)}. Menunggu pembeli menerima barang.</p>`}</div></div></article>`}).join('')||'<p>Belum ada pesanan yang perlu diproses.</p>'}</section>
  <section class="band duak" style="border-top:1px solid var(--garis)"><div><h2>Penghasilan enam bulan</h2>${bln.map(b=>`<div class="bulan"><span>${b.l}</span><u><i style="width:${b.v/mx*100}%"></i></u><b>${rp(b.v)}</b></div>`).join('')}<div class="total"><span>Total</span><span>${rp(bln.reduce((a,b)=>a+b.v,0))}</span></div></div>
  <div><h2>Produk dan stok</h2>${milik.map(p=>{const x=p.s.find(y=>y[0]===usaha);return `<div class="prod"><div><h3>${p.n}</h3><span>${rp(p.h)} per ${p.u}</span></div><label>Stok (${p.u})<input type="number" min="0" inputmode="numeric" data-stok="${p.id}" value="${x[1]}"></label><label>HPP (Rp per ${p.u})<input type="number" min="0" inputmode="numeric" data-hpp="${p.id}" value="${D.hpp[p.id]||''}"></label></div>`}).join('')}<p class="kecil" style="margin-top:10px">HPP dapat dihitung dengan <a href="#edukasi">kalkulator di halaman Edukasi</a>.</p></div></section>
- <section class="band" style="border-top:1px solid var(--garis)"><h2 style="margin-bottom:14px">Ulasan pembeli</h2>${ulm.map(u=>`<div class="ulas"><div><b>${esc(u.a)}</b>${bin(u.b)}</div><p class="kecil">${prod(u.p).n} · ${tgl(u.t)}</p>${u.k?`<p>${esc(u.k)}</p>`:''}${u.r?`<p class="balas"><b>Balasan Anda:</b> ${esc(u.r)}</p>`:`<form class="isian" data-balas="${u.id}" style="margin-top:8px"><label>Balas ulasan<input maxlength="300" required></label><button class="btn garis">Kirim balasan</button></form>`}</div>`).join('')||'<p>Belum ada ulasan. Pembeli dapat memberi nilai setelah menerima barang.</p>'}</section>
+ <section class="band" style="border-top:1px solid var(--garis)"><h2 style="margin-bottom:14px">Ulasan pembeli</h2>${ulm.map(u=>`<div class="ulas"><div><b>${esc(u.a)}</b>${bin(u.b)}</div><p class="kecil">${prod(u.p).n} · ${tgl(u.t)}</p>${u.k?`<p data-asli>${esc(u.k)}</p>`:''}${u.r?`<p class="balas"><b>Balasan Anda:</b> ${esc(u.r)}</p>`:`<form class="isian" data-balas="${u.id}" style="margin-top:8px"><label>Balas ulasan<input maxlength="300" required></label><button class="btn garis">Kirim balasan</button></form>`}</div>`).join('')||'<p>Belum ada ulasan. Pembeli dapat memberi nilai setelah menerima barang.</p>'}</section>
  <section class="band lunak"><h2 style="margin-bottom:14px">Riwayat penjualan</h2>${H.slice(0,8).map(x=>`<div class="jual"><span class="kecil">${tgl(x.t)}</span><span>${esc(x.b)}</span><span>${x.p.n}, ${ang(x.v)} ${x.p.u}</span><b>${rp(x.v*x.p.h)}</b></div>`).join('')}</section>`};
+const titik=()=>{const O=D.o.filter(luar).map(o=>({o,p:prod(o.p),A:o.g.filter(g=>g.s>=0)})).filter(x=>x.A.length&&x.A.every(g=>g.s>=1)),
+ hitung=O.filter(x=>x.A.every(g=>g.s===1)&&x.o.ok==null),jalan=O.filter(x=>x.A.some(g=>g.s===2)),kirim=O.filter(x=>x.A.every(g=>g.s>=3)),penuh=x=>x.A.every(g=>g.s>2||g.k);
+ const kartu=x=>{const {o,p,A}=x,ek=jalur(o.a)==='ekspor';return `<article class="kartu"><header><b>${p.n}, ${ang(A.reduce((a,g)=>a+g.v,0))} ${p.u}</b><span>${o.id} · ${tgl(o.t)}</span></header><div class="rinci"><div><h3>${ek?'Tujuan ekspor':'Dikirim ke'}</h3><p>${alamat(o.a)}</p>${ek?'<p class="kecil" style="margin-top:10px">Dibawa ke Batam, lalu dikirim oleh eksportir mitra.</p>':''}</div><div><h3>Barang dari UMKM</h3>${A.map(g=>`<div class="bagian"><div><b>${esc(g.n)}</b><span>${g.s===1?'Pesanan diterima':g.s>2?'Sudah dikirim':g.k?'Sudah sampai':'Belum sampai'}</span></div><span class="kecil">${ang(g.v)} ${p.u}</span></div>`).join('')}
+ ${o.ok==null?`<form class="isian" data-okir="${o.id}"><label>Ongkos kirim gabungan (Rp)<input type="number" min="0" inputmode="numeric" required></label><button class="btn">Simpan ongkir</button></form>`:A.every(g=>g.s>2)?`<p class="kecil">Nomor resi ${esc(A[0].r)}</p>`:penuh(x)?`<form class="isian" data-gab="${o.id}"><label>${ek?'Nomor pengiriman ekspor':'Nomor resi'}<input required></label><button class="btn">Kirim bersama</button></form>`:'<p class="kecil">Barang dapat dikirim setelah semua bagian sampai.</p>'}</div></div></article>`};
+ $('ruangUsaha').innerHTML=`<section class="band lunak"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center;margin-bottom:22px"><h1>${TK}</h1><button class="btn garis" type="button" data-keluar="1">Keluar</button></div>
+ <dl class="angka"><div><dt>Perlu ongkos kirim</dt><dd>${hitung.length}</dd></div><div><dt>Menunggu barang</dt><dd>${jalan.filter(x=>!penuh(x)).length}</dd></div><div><dt>Siap dikirim</dt><dd>${jalan.filter(penuh).length}</dd></div><div><dt>Sudah dikirim</dt><dd>${kirim.length}</dd></div></dl>
+ <p class="kecil" style="margin-top:16px">Halaman ini memuat pesanan ke luar Indragiri Hilir yang sudah diterima semua UMKM.</p></section>
+ <section class="band masukan"><h2>Pesanan yang dikumpulkan</h2>${[...hitung,...jalan].map(kartu).join('')||'<p>Belum ada pesanan yang perlu diproses.</p>'}</section>${kirim.length?`<section class="band masukan" style="border-top:1px solid var(--garis)"><h2>Sudah dikirim</h2>${kirim.map(kartu).join('')}</section>`:''}`};
 $('uMasuk').addEventListener('click',()=>{usaha=$('uPilih').value;ruang();scrollTo(0,0)});
 $('ruangUsaha').addEventListener('click',e=>{if(e.target.closest('[data-keluar]')){usaha='';ruang();scrollTo(0,0)}});
-$('ruangUsaha').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.ongkir||f.dataset.resi||f.dataset.balas||f.dataset.tolak,[id,i]=k.split('|'),g=D.o.find(o=>o.id===id).g[i],x=f.querySelector('input,select').value.trim();
- if(f.dataset.tolak){const o=D.o.find(o=>o.id===id);g.s=-1;g.x=x;if(+id.slice(3)>=1004)D.st[o.p+'|'+g.n]=prod(o.p).s.find(y=>y[0]===g.n)[1]+g.v}else if(f.dataset.balas)g.u.r=x;else if(f.dataset.ongkir){g.o=Math.max(0,+x||0);g.s=1}else{g.r=x;g.s=3}simpan();ruang()});
+$('ruangUsaha').addEventListener('submit',e=>{e.preventDefault();const f=e.target,gb=f.dataset.okir||f.dataset.gab;
+ if(gb){const o=D.o.find(o=>o.id===gb),x=f.querySelector('input').value.trim();if(f.dataset.okir)o.ok=Math.max(0,+x||0);else o.g.forEach(g=>{if(g.s===2){g.s=3;g.r=x}});simpan();return ruang()}
+ const k=f.dataset.ongkir||f.dataset.resi||f.dataset.balas||f.dataset.tolak||f.dataset.antar,[id,i]=k.split('|'),g=D.o.find(o=>o.id===id).g[i],x=(f.querySelector('input,select')||{value:''}).value.trim();
+ if(f.dataset.antar)g.k=1;else if(f.dataset.tolak){const o=D.o.find(o=>o.id===id);g.s=-1;g.x=x;if(+id.slice(3)>=1004)D.st[o.p+'|'+g.n]=prod(o.p).s.find(y=>y[0]===g.n)[1]+g.v}else if(f.dataset.balas)g.u.r=x;else if(f.dataset.ongkir){g.o=Math.max(0,+x||0);g.s=1}else{g.r=x;g.s=3}simpan();ruang()});
 $('ruangUsaha').addEventListener('change',e=>{const d=e.target.dataset,x=Math.max(0,Math.floor(+e.target.value||0));if(d.stok)D.st[d.stok+'|'+usaha]=x;else if(d.hpp)D.hpp[d.hpp]=x;else return;simpan();ruang()});
 
 /* Pindah halaman */
@@ -511,6 +905,15 @@ addEventListener('hashchange',()=>{buka();if(!ke)scrollTo(0,0);else{$(ke).scroll
 let ke='';
 document.querySelectorAll('[data-ke]').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))$(a.dataset.ke).scrollIntoView();else ke=a.dataset.ke}));
 buka();
+
+/* Pengaturan bahasa */
+const pasang=()=>{document.documentElement.lang=bhs;$('bhsEn').checked=bhs==='en';$('bhsId').checked=bhs==='id';edu();hpp();rak();penjual();bagi();if(!$('ruangUsaha').hidden)ruang();if(location.hash==='#pesanan')pesanan();terjemah(document.body)};
+const atur=b=>{$('aturIsi').hidden=!b;$('aturBtn').setAttribute('aria-expanded',b)};
+$('aturBtn').addEventListener('click',()=>atur($('aturIsi').hidden));
+$('aturIsi').addEventListener('change',e=>{bhs=e.target.value;try{localStorage.setItem('cocoind-bahasa',bhs)}catch(x){}pasang()});
+document.addEventListener('click',e=>{if(!e.target.closest('.atur'))atur(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('aturIsi').hidden){atur(false);$('aturBtn').focus()}});
+if(bhs==='en')pasang();
 }
 </script>
 
