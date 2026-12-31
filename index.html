@@ -203,6 +203,9 @@ form.lembar{background:#fff;border:1px solid var(--garis);border-radius:4px;padd
 .pesan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
 .bagi{position:sticky;top:90px;background:#fff;border:1px solid var(--garis);border-radius:4px;padding:24px;display:grid;gap:16px}
 .bagi .bar{display:grid;gap:5px}.bagi .bar div{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}.bagi .bar u{display:block;height:8px;background:var(--lunak)}.bagi .bar u i{display:block;height:100%;background:var(--hijau)}
+.penjual{border:0;margin:0;padding:0}.penjual legend{padding:0;margin-bottom:5px;font-weight:600;font-size:16px}
+.penjual label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;background:#fff;border:1px solid #a9ac9f;border-top-width:0;font-weight:400;cursor:pointer}.penjual legend+label{border-top-width:1px;border-radius:4px 4px 0 0}.penjual label:last-child{border-radius:0 0 4px 4px}
+.penjual input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--hijau)}.penjual span{flex:1}.penjual small{font-size:15px;color:var(--redup);text-align:right}.penjual label:has(:checked){background:#f7f8f4}.penjual label:has(:checked) span{font-weight:700}.penjual label:has(:disabled){opacity:.55;cursor:default}
 .total{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-top:1px solid var(--garis);padding-top:14px;font-weight:700}
 .tiga{display:grid;gap:22px}.tiga>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.tiga article{display:grid;gap:6px;align-content:start;border-top:1px solid var(--garis);padding-top:14px}
 @media(max-width:860px){.pesan{grid-template-columns:minmax(0,1fr)}.bagi{position:static;order:0}}@media(max-width:700px){.tiga>div{grid-template-columns:minmax(0,1fr);gap:18px}}
@@ -210,8 +213,9 @@ form.lembar{background:#fff;border:1px solid var(--garis);border-radius:4px;padd
 <section class="band lunak pesan" id="pesan">
   <form class="kiri" id="formPesan">
     <h2>Pemesanan</h2>
-    <p>Jika jumlahnya besar, pesanan dibagi kepada beberapa UMKM sesuai stok masing-masing.</p>
+    <p>Pilih UMKM yang diinginkan, atau bagi pesanan ke beberapa UMKM sesuai stok masing-masing.</p>
     <label for="pProduk">Produk<select id="pProduk"></select></label>
+    <fieldset class="penjual" id="pUmkm"></fieldset>
     <label for="pJumlah">Jumlah<input id="pJumlah" type="number" min="1" step="1" inputmode="numeric" value="1000" required></label>
     <h3 style="margin-top:10px">Alamat pengiriman</h3>
     <div class="kolom">
@@ -393,21 +397,25 @@ $('formDaftar').addEventListener('submit',e=>{e.preventDefault();const s=$('stDa
 /* Pasar */
 let bag='semua';
 const rak=()=>{const q=$('cari').value.trim().toLowerCase(),r=P.filter(p=>(bag==='semua'||p.b===bag)&&(p.n+' '+p.d+' '+p.b).toLowerCase().includes(q));
-  $('rak').innerHTML=r.map(p=>`<article class="brg"><img class="foto" src="${FOTO[p.id]}" data-f="${p.id}" alt="${p.n}" loading="lazy"><div class="ket"><h3>${p.n}</h3><p>${p.d}</p><div class="hrg">${rp(p.h)}<small> per ${p.u}</small></div><p class="kecil">Stok ${ang(stok(p))} ${p.u} dari ${p.s.length} UMKM</p><button class="btn" type="button" data-id="${p.id}">Pesan</button></div></article>`).join('')||'<p>Produk tidak ditemukan. Coba kata lain atau pilih Semua.</p>'};
+  $('rak').innerHTML=r.map(p=>`<article class="brg"><img class="foto" src="${FOTO[p.id]}" data-f="${p.id}" alt="${p.n}" loading="lazy"><div class="ket"><h3>${p.n}</h3><p>${p.d}</p><div class="hrg">${rp(p.h)}<small> per ${p.u}</small></div><p class="kecil">Stok ${ang(stok(p))} ${p.u}<br>Dari ${p.s.map(x=>x[0]).join(', ')}</p><button class="btn" type="button" data-id="${p.id}">Pesan</button></div></article>`).join('')||'<p>Produk tidak ditemukan. Coba kata lain atau pilih Semua.</p>'};
 const pilP=()=>document.querySelectorAll('#pilPasar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===bag));
 pil('pilPasar',['semua','daging','air','sabut','tempurung','nira'],()=>bag,k=>{bag=k;rak()});
 $('alur').addEventListener('click',e=>{const a=e.target.closest('a');if(a){bag=a.dataset.b;$('cari').value='';pilP();rak()}});
 $('cari').addEventListener('input',rak);rak();
 $('pProduk').innerHTML=P.map(p=>`<option value="${p.id}"${p.id==='briket'?' selected':''}>${p.n}</option>`).join('');
-const hitungBagi=()=>{const p=P.find(x=>x.id===$('pProduk').value),t=stok(p),m=Math.max(0,Math.floor(+$('pJumlah').value||0)),q=Math.min(m,t);
-  const r=p.s.map(s=>({n:s[0],s:s[1],x:t?q*s[1]/t:0}));r.forEach(o=>{o.v=Math.floor(o.x)});
+let pu='';
+const penjual=()=>{const p=P.find(x=>x.id===$('pProduk').value);if(pu&&!p.s.some(x=>x[0]===pu&&x[1]>0))pu='';
+  $('pUmkm').innerHTML='<legend>Beli dari</legend>'+[['','Semua UMKM','dibagi sesuai stok'],...p.s.map(x=>[x[0],x[0],x[1]?`stok ${ang(x[1])} ${p.u}`:'stok habis',!x[1]])].map((x,i)=>`<label for="pu${i}"><input type="radio" name="umkm" id="pu${i}" value="${x[0]}"${x[0]===pu?' checked':''}${x[3]?' disabled':''}><span>${x[1]}</span><small>${x[2]}</small></label>`).join('')};
+const hitungBagi=()=>{const p=P.find(x=>x.id===$('pProduk').value),S=p.s.filter(x=>!pu||x[0]===pu),t=S.reduce((a,x)=>a+x[1],0),m=Math.max(0,Math.floor(+$('pJumlah').value||0)),q=Math.min(m,t);
+  const r=S.map(s=>({n:s[0],s:s[1],x:t?q*s[1]/t:0}));r.forEach(o=>{o.v=Math.floor(o.x)});
   let k=q-r.reduce((a,o)=>a+o.v,0);[...r].sort((a,b)=>(b.x-b.v)-(a.x-a.v)).forEach(o=>{if(k>0&&o.v<o.s){o.v++;k--}});return {p,t,m,q,r}};
 const bagi=()=>{
   const {p,t,m,q,r}=hitungBagi();$('stPesan').hidden=true;
   if(!m){$('bagi').innerHTML='<p>Masukkan jumlah pesanan.</p>';return}
-  $('bagi').innerHTML=`<h3>${p.n}, ${ang(q)} ${p.u}</h3>${r.map(o=>`<div class="bar"><div><b>${o.n}</b><span>${ang(o.v)} ${p.u} · ${rp(o.v*p.h)}</span></div><u><i style="width:${o.s?o.v/o.s*100:0}%"></i></u><span class="kecil">Stok ${ang(o.s)} ${p.u}</span></div>`).join('')}${m>t?`<p class="status">Stok yang tersedia ${ang(t)} ${p.u}. Kekurangan ${ang(m-t)} ${p.u} dipenuhi pada produksi berikutnya.</p>`:''}<div class="total"><span>Total, belum termasuk ongkir</span><span>${rp(q*p.h)}</span></div>`;
+  $('bagi').innerHTML=`<h3>${p.n}, ${ang(q)} ${p.u}</h3>${r.map(o=>`<div class="bar"><div><b>${o.n}</b><span>${ang(o.v)} ${p.u} · ${rp(o.v*p.h)}</span></div><u><i style="width:${o.s?o.v/o.s*100:0}%"></i></u><span class="kecil">Stok ${ang(o.s)} ${p.u}</span></div>`).join('')}${m>t?`<p class="status">Stok yang tersedia ${ang(t)} ${p.u}. Kekurangan ${ang(m-t)} ${p.u} ${pu&&stok(p)>t?'dapat dipenuhi UMKM lain jika Anda memilih Semua UMKM':'dipenuhi pada produksi berikutnya'}.</p>`:''}<div class="total"><span>Total, belum termasuk ongkir</span><span>${rp(q*p.h)}</span></div>`;
 };
-['pProduk','pJumlah'].forEach(i=>$(i).addEventListener('input',bagi));bagi();
+$('pProduk').addEventListener('input',()=>{pu='';penjual();bagi()});$('pJumlah').addEventListener('input',bagi);
+$('pUmkm').addEventListener('change',e=>{pu=e.target.value;bagi()});penjual();bagi();
 $('rak').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P.find(x=>x.id===b.dataset.id);$('pProduk').value=p.id;$('pJumlah').value=Math.max(1,Math.min(stok(p),p.s[0][1]+10));for(const i of ['pProduk','pJumlah'])$(i).dispatchEvent(new Event('input',{bubbles:true}));$('pesan').scrollIntoView()});
 
 /* Pesanan dan ruang UMKM (tersimpan di perangkat ini) */
@@ -423,8 +431,8 @@ const contoh=()=>[
 let D={o:contoh(),st:{},hpp:{tepung:26094,srikaya:98550,cuka:26750},no:1004},usaha='';
 try{const x=JSON.parse(localStorage.getItem('cocoind-toko'));if(x&&Array.isArray(x.o))D=x}catch(e){}
 const terapStok=()=>P.forEach(p=>p.s.forEach(x=>{const k=p.id+'|'+x[0];if(k in D.st)x[1]=D.st[k]}));
-const simpan=()=>{try{localStorage.setItem('cocoind-toko',JSON.stringify(D))}catch(e){}terapStok();rak();bagi()};
-terapStok();rak();bagi();
+const simpan=()=>{try{localStorage.setItem('cocoind-toko',JSON.stringify(D))}catch(e){}terapStok();rak();penjual();bagi()};
+terapStok();rak();penjual();bagi();
 const prod=id=>P.find(p=>p.id===id),nilai=(o,g)=>g.v*prod(o.p).h;
 const alamat=a=>`${esc(a.nama)}<br>${esc(a.hp)}<br>${esc(a.jalan)}<br>${esc(a.kota)}, ${esc(a.prov)} ${esc(a.pos)}<br>${esc(a.neg)}${a.cat?`<br>Catatan: ${esc(a.cat)}`:''}`;
 
